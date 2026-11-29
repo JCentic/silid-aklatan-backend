@@ -81,6 +81,64 @@ Every migration that makes a table must also turn on RLS for it. Autogenerate do
 
 Open http://127.0.0.1:8000/docs. Press `Ctrl+C` to stop the app. `fastapi dev` is for development only.
 
+## Deployment
+The backend runs on a Render free web service, with its database on Supabase. Render deploys the `main` branch, so release by merging `dev` into `main` with a pull request. Python's version comes from `.python-version`.
+
+### Render settings
+| Setting | Value |
+|---|---|
+| Branch | `main` |
+| Root directory | Leave empty |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `uvicorn app.main:app --host 0.0.0.0 --port $PORT` |
+| Health check path | `/health` |
+| Instance type | Free |
+
+Add `ALLOWED_ORIGINS` and `DATABASE_URL` as environment variables in the Render dashboard. Never save the real values in Git.
+
+### Supabase address
+In Supabase, open **Connect** and copy the **session pooler** address (port `5432`). Do not use the direct connection. Then:
+
+1. Change `postgresql://` to `postgresql+psycopg://`.
+2. Replace the password placeholder with the database password. URL-encode characters such as `@ : / # ? %`.
+3. Add `?sslmode=require` at the end. This encrypts the connection. It does not verify the server's identity.
+
+### Migrations on Supabase
+Run them by hand, after review and approval, before releasing code that needs them. Give the address to one terminal only. `Read-Host` keeps it out of the command history.
+
+```powershell
+$secure = Read-Host "Supabase database address" -AsSecureString
+```
+
+```powershell
+$env:DATABASE_URL = [System.Net.NetworkCredential]::new('', $secure).Password
+```
+
+Check where it points. This prints no password:
+
+```powershell
+.\.venv\Scripts\python.exe -c "from app.database import engine; print(engine.url.host, engine.url.port)"
+```
+
+```powershell
+.\.venv\Scripts\alembic.exe upgrade head
+```
+
+```powershell
+.\.venv\Scripts\alembic.exe current
+```
+
+Always remove it afterwards:
+
+```powershell
+Remove-Item Env:DATABASE_URL; Remove-Variable secure
+```
+
+Never put the Supabase address in `TEST_DATABASE_URL`. Never undo a migration on Supabase to test it.
+
+### Free plan limits
+The server sleeps after 15 minutes without traffic and takes about a minute to wake. Open it a few minutes before a demo.
+
 ## API basics for the frontend
 The full list of endpoints is on the `/docs` page.
 
