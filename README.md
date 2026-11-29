@@ -81,6 +81,26 @@ Every migration that makes a table must also turn on RLS for it. Autogenerate do
 
 Open http://127.0.0.1:8000/docs. Press `Ctrl+C` to stop the app. `fastapi dev` is for development only.
 
+## API basics for the frontend
+The full list of endpoints is on the `/docs` page.
+
+| Check | Answer |
+|---|---|
+| `GET /health` | `200` when the server is running. It does not use the database. |
+| `GET /health/db` | `200` when the database works, or `503` when it does not. |
+
+Both are public and return only a status.
+
+Errors use `{"detail": ...}`:
+
+| Status | `detail` |
+|---|---|
+| Most errors, such as `404` | A text message |
+| `422`, wrong input | A **list** of problems |
+| `500`, unexpected error | Always `"Internal server error"` |
+
+The logs for unexpected errors show the error type and where it happened, not its text.
+
 ## Run the tests
 Install the test packages once. This also installs the app's packages.
 
