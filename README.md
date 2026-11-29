@@ -16,6 +16,19 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+## Settings
+Make your local settings file once. This replaces an existing `.env`.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+| Setting | Needed | What it is |
+|---|---|---|
+| `ALLOWED_ORIGINS` | Yes | A JSON list of frontend addresses that may call the API from a browser, such as `["http://localhost:3000"]`. No `*`, and no `/` at the end. |
+
+Real environment variables win over `.env`. The app does not start if a needed setting is missing or wrong. Never commit `.env`. The tests use their own values.
+
 ## Start the app
 
 ```powershell
