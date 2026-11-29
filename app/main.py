@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import load_settings
+from app.config import get_settings
 
-settings = load_settings()
+settings = get_settings()
 
 app = FastAPI(title="Silid Aklatan API")
 

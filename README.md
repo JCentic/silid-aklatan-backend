@@ -26,8 +26,52 @@ Copy-Item .env.example .env
 | Setting | Needed | What it is |
 |---|---|---|
 | `ALLOWED_ORIGINS` | Yes | A JSON list of frontend addresses that may call the API from a browser, such as `["http://localhost:3000"]`. No `*`, and no `/` at the end. |
+| `DATABASE_URL` | Yes | The database the app and migrations use. On your computer, the local development database. It starts with `postgresql+psycopg://`. |
+| `TEST_DATABASE_URL` | For tests | A database only for tests. It must be on this computer, and its name must end in `_test`. |
 
-Real environment variables win over `.env`. The app does not start if a needed setting is missing or wrong. Never commit `.env`. The tests use their own values.
+Real environment variables win over `.env`. The app does not start if a needed setting is missing or wrong. Never commit `.env`.
+
+## Database
+Install PostgreSQL 17, the same major version as the Supabase project. Create the two databases once. Each command asks for your local `postgres` password.
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\createdb.exe" -h localhost -U postgres silid_aklatan_dev
+```
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\createdb.exe" -h localhost -U postgres silid_aklatan_test
+```
+
+Then put your local password in `DATABASE_URL` and `TEST_DATABASE_URL` in `.env`. Characters such as `@ : / # ? %` in a password must be URL-encoded.
+
+## Migrations
+Migrations are run by hand. The app never runs them when it starts. They change the database in `DATABASE_URL`, so check which one that is first.
+
+Apply all migrations:
+
+```powershell
+.\.venv\Scripts\alembic.exe upgrade head
+```
+
+Show the current version:
+
+```powershell
+.\.venv\Scripts\alembic.exe current
+```
+
+Undo the last migration, on a local database only:
+
+```powershell
+.\.venv\Scripts\alembic.exe downgrade -1
+```
+
+Make a new migration after changing a model. Import new model modules in `alembic/env.py` first, and read the new file before applying it:
+
+```powershell
+.\.venv\Scripts\alembic.exe revision --autogenerate -m "describe the change"
+```
+
+Every migration that makes a table must also turn on RLS for it. Autogenerate does not do this.
 
 ## Start the app
 
@@ -43,6 +87,8 @@ Install the test packages once. This also installs the app's packages.
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
+
+Database tests use `TEST_DATABASE_URL`. They erase and rebuild what is in that database, and they stop at once if it is not a local `_test` database. The other settings in tests are fixed values.
 
 Then run the tests:
 
