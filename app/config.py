@@ -1,10 +1,13 @@
+from functools import lru_cache
 from pathlib import Path
 
-from pydantic import ValidationError, field_validator
+from pydantic import SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
 
 # The .env file next to the app folder, wherever the app is started from.
 ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
+
+DATABASE_URL_PREFIX = "postgresql+psycopg://"
 
 
 class Settings(BaseSettings):
@@ -18,6 +21,9 @@ class Settings(BaseSettings):
     # A JSON list, for example: ["http://localhost:3000"]
     allowed_origins: list[str]
 
+    # SecretStr keeps the password out of printed settings.
+    database_url: SecretStr
+
     @field_validator("allowed_origins")
     @classmethod
     def check_origins(cls, origins: list[str]) -> list[str]:
@@ -27,6 +33,13 @@ class Settings(BaseSettings):
             if origin.endswith("/"):
                 raise ValueError("an address must not end with '/'")
         return origins
+
+    @field_validator("database_url")
+    @classmethod
+    def check_database_url(cls, url: SecretStr) -> SecretStr:
+        if not url.get_secret_value().startswith(DATABASE_URL_PREFIX):
+            raise ValueError(f"must start with '{DATABASE_URL_PREFIX}'")
+        return url
 
 
 def load_settings(env_file: Path | None = ENV_FILE) -> Settings:
@@ -41,3 +54,9 @@ def load_settings(env_file: Path | None = ENV_FILE) -> Settings:
         raise RuntimeError(f"Invalid settings. {problems}") from None
     except SettingsError as error:
         raise RuntimeError(f"Invalid settings. {error}") from None
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """The settings, read once and then reused."""
+    return load_settings()
