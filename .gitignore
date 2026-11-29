@@ -1,0 +1,13 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+docs
