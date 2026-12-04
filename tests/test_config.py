@@ -37,6 +37,36 @@ def test_database_password_is_hidden_when_settings_are_printed(
     assert "private-value" not in repr(load_settings(env_file=None))
 
 
+def test_missing_supabase_url_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("SUPABASE_URL")
+
+    with pytest.raises(RuntimeError, match="(?i)supabase_url"):
+        load_settings(env_file=None)
+
+
+@pytest.mark.parametrize(
+    "bad_value",
+    [
+        "private-value",
+        "http://private-value.test",
+        "https://private-value.test/",
+        "https://private-value.test/auth/v1",
+        "https://private-value.test?key=1",
+    ],
+)
+def test_bad_supabase_url_is_refused_without_showing_its_value(
+    monkeypatch: pytest.MonkeyPatch, bad_value: str
+) -> None:
+    monkeypatch.setenv("SUPABASE_URL", bad_value)
+
+    with pytest.raises(RuntimeError) as caught:
+        load_settings(env_file=None)
+
+    message = str(caught.value)
+    assert "supabase_url" in message.lower()
+    assert "private-value" not in message
+
+
 @pytest.mark.parametrize(
     "bad_value",
     [

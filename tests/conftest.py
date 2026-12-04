@@ -35,6 +35,8 @@ if TEST_DATABASE_URL:
 # the development or Supabase database in DATABASE_URL.
 ALLOWED_ORIGIN = "http://allowed.test"
 os.environ["ALLOWED_ORIGINS"] = f'["{ALLOWED_ORIGIN}"]'
+# A made-up project address. The tests never call Supabase.
+os.environ["SUPABASE_URL"] = "https://test.supabase.co"
 os.environ["DATABASE_URL"] = (
     TEST_DATABASE_URL or "postgresql+psycopg://unused:unused@localhost:1/unused_test"
 )
