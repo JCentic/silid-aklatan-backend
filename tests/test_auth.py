@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from jwt import PyJWKClient
 from jwt.algorithms import ECAlgorithm
 from jwt.exceptions import PyJWKClientConnectionError
+from sqlalchemy import Engine
 
 from app.auth import create_jwk_client, get_jwk_client
 from app.main import app
@@ -75,7 +76,7 @@ def bearer(token: str) -> dict[str, str]:
 
 
 @pytest.fixture
-def auth_client(client: TestClient) -> Iterator[TestClient]:
+def auth_client(client: TestClient, database: Engine) -> Iterator[TestClient]:
     jwk_client = LocalJWKClient()
     app.dependency_overrides[get_jwk_client] = lambda: jwk_client
     yield client
