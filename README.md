@@ -28,6 +28,7 @@ Copy-Item .env.example .env
 | `ALLOWED_ORIGINS` | Yes | A JSON list of frontend addresses that may call the API from a browser, such as `["http://localhost:3000"]`. No `*`, and no `/` at the end. |
 | `DATABASE_URL` | Yes | The database the app and migrations use. On your computer, the local development database. It starts with `postgresql+psycopg://`. |
 | `TEST_DATABASE_URL` | For tests | A database only for tests. It must be on this computer, and its name must end in `_test`. |
+| `SUPABASE_URL` | Yes | The Supabase project URL, such as `https://your-project-ref.supabase.co`. It starts with `https://`, with no path and no `/` at the end. |
 
 Real environment variables win over `.env`. The app does not start if a needed setting is missing or wrong. Never commit `.env`.
 
@@ -81,6 +82,25 @@ Every migration that makes a table must also turn on RLS for it. Autogenerate do
 
 Open http://127.0.0.1:8000/docs. Press `Ctrl+C` to stop the app. `fastapi dev` is for development only.
 
+## Sign-in setup
+These are set in the dashboards, not in this code.
+
+| Place | Setting |
+|---|---|
+| Supabase, JWT signing keys | Asymmetric keys. `<SUPABASE_URL>/auth/v1/.well-known/jwks.json` must list at least one key. |
+| Google Cloud, OAuth web client | Authorized redirect URI: `<SUPABASE_URL>/auth/v1/callback`. The consent screen is Internal. |
+| Supabase, Google provider | Enabled, with the client ID and client secret |
+| Supabase, Auth Hooks, Before User Created | `public.hook_restrict_signup_to_dnsc` |
+| Supabase, URL Configuration | Site URL `http://localhost:3000`, redirect URL `http://localhost:3000/**`. Add the live frontend address when it exists. |
+
+To test sign-in without a frontend, start the app, then open this in a browser:
+
+```
+<SUPABASE_URL>/auth/v1/authorize?provider=google&redirect_to=http://localhost:3000
+```
+
+After sign-in, the address bar holds `access_token=...`. Copy only that value, up to the next `&`. At http://127.0.0.1:8000/docs, click **Authorize**, paste it, and run `GET /auth/me`. The rest of that address also holds secrets, so never paste it into a chat, an issue, or a screenshot.
+
 ## Deployment
 The backend runs on a Render free web service, with its database on Supabase. Render deploys the `main` branch, so release by merging `dev` into `main` with a pull request. Python's version comes from `.python-version`.
 
@@ -94,7 +114,7 @@ The backend runs on a Render free web service, with its database on Supabase. Re
 | Health check path | `/health` |
 | Instance type | Free |
 
-Add `ALLOWED_ORIGINS` and `DATABASE_URL` as environment variables in the Render dashboard. Never save the real values in Git.
+Add `ALLOWED_ORIGINS`, `DATABASE_URL`, and `SUPABASE_URL` as environment variables in the Render dashboard. Add a new setting there before releasing code that needs it, or the app will not start. Never save the real values in Git.
 
 ### Supabase address
 In Supabase, open **Connect** and copy the **session pooler** address (port `5432`). Do not use the direct connection. Then:
@@ -148,6 +168,24 @@ The full list of endpoints is on the `/docs` page.
 | `GET /health/db` | `200` when the database works, or `503` when it does not. |
 
 Both are public and return only a status.
+
+### Signed-in requests
+The frontend signs the user in with Supabase (Google), then sends the access token in a header:
+
+```
+Authorization: Bearer <access_token>
+```
+
+`GET /auth/me` returns the caller's own `user_id` and `email`.
+
+| Status | Meaning |
+|---|---|
+| `200` | The token is valid and the email ends in exactly `@dnsc.edu.ph`. |
+| `401` | The token is missing, wrong, or expired. |
+| `403` | The token is valid, but the email is not a `@dnsc.edu.ph` address. Subdomains are refused. |
+| `503` | The backend could not get Supabase's public keys. Try again later. |
+
+The backend checks the token with Supabase's public keys and does not ask Supabase about each request. A token therefore keeps working until it expires, even if the user was signed out or deleted.
 
 Errors use `{"detail": ...}`:
 
