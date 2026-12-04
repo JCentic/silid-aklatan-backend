@@ -83,9 +83,9 @@ def migrated_database() -> str:
 
 @pytest.fixture
 def database(migrated_database: str) -> Iterator[Engine]:
-    """The test database with an empty profiles table."""
+    """The test database with empty tables."""
     engine = create_engine(migrated_database, hide_parameters=True)
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE public.profiles"))
+        connection.execute(text("TRUNCATE public.profiles, public.books RESTART IDENTITY"))
     yield engine
     engine.dispose()
