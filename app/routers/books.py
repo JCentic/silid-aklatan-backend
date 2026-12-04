@@ -1,4 +1,4 @@
-"""Catalog management, for librarians and admins only."""
+"""The catalog. Every active account may read it. Only librarians and admins change it."""
 
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -7,19 +7,37 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, require_staff
-from app.schemas.book import BookCreate, BookOut, BookPage, BookUpdate
+from app.dependencies import get_current_profile, get_db, require_staff
+from app.models.book import Subject
+from app.models.profile import Profile, Role
+from app.schemas.book import (
+    MAX_TEXT_LENGTH,
+    BookCreate,
+    BookOut,
+    BookPage,
+    BookUpdate,
+    SearchText,
+)
 from app.services import books
 
-# The role check is on the router, so no path here can be added without it.
-router = APIRouter(
+SIGN_IN_ERRORS = {
+    401: {"description": "Not authenticated or invalid token"},
+    409: {"description": "No profile yet"},
+}
+
+# The checks are on the routers, so no path can be added without one.
+# Reading goes on `reading`. Anything that changes the catalog goes on `managing`.
+reading = APIRouter(
+    prefix="/books",
+    tags=["books"],
+    dependencies=[Depends(get_current_profile)],
+    responses=SIGN_IN_ERRORS | {403: {"description": "Not an active school account"}},
+)
+managing = APIRouter(
     prefix="/books",
     tags=["books"],
     dependencies=[Depends(require_staff)],
-    responses={
-        401: {"description": "Not authenticated or invalid token"},
-        403: {"description": "Not active staff"},
-    },
+    responses=SIGN_IN_ERRORS | {403: {"description": "Not active staff"}},
 )
 
 # The largest number the ID column can hold.
@@ -42,20 +60,31 @@ def book_errors() -> Iterator[None]:
         ) from None
 
 
-@router.post("", status_code=status.HTTP_201_CREATED, responses=DUPLICATE)
-def add_book(body: BookCreate, db: Session = Depends(get_db)) -> BookOut:
-    with book_errors():
-        return BookOut.model_validate(books.add_book(db, body.title, body.author, body.subject))
+def sees_retired(profile: Profile = Depends(get_current_profile)) -> bool:
+    """Only staff see retired books."""
+    return profile.role in (Role.LIBRARIAN, Role.ADMIN)
 
 
-@router.get("")
-def list_books(
+@reading.get("")
+def search_books(
+    q: Annotated[SearchText, Query(max_length=MAX_TEXT_LENGTH)] = None,
+    subject: Subject | None = None,
+    available_only: bool = False,
     page: Annotated[int, Query(ge=1, le=100_000)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
+    include_retired: bool = Depends(sees_retired),
     db: Session = Depends(get_db),
 ) -> BookPage:
-    """All books, retired ones too. Search comes in phase 10."""
-    items, total = books.list_books(db, page, page_size)
+    """Search by title or author (`q`) and subject. Students never get retired books."""
+    items, total = books.search_books(
+        db,
+        page,
+        page_size,
+        include_retired=include_retired,
+        q=q,
+        subject=subject,
+        available_only=available_only,
+    )
     return BookPage(
         items=[BookOut.model_validate(item) for item in items],
         total=total,
@@ -64,26 +93,37 @@ def list_books(
     )
 
 
-@router.get("/{book_id}", responses=NOT_FOUND)
-def read_book(book_id: BookId, db: Session = Depends(get_db)) -> BookOut:
+@reading.get("/{book_id}", responses=NOT_FOUND)
+def read_book(
+    book_id: BookId,
+    include_retired: bool = Depends(sees_retired),
+    db: Session = Depends(get_db),
+) -> BookOut:
     with book_errors():
-        return BookOut.model_validate(books.get_book(db, book_id))
+        book = books.get_book(db, book_id, include_retired=include_retired)
+        return BookOut.model_validate(book)
 
 
-@router.patch("/{book_id}", responses=NOT_FOUND | DUPLICATE)
+@managing.post("", status_code=status.HTTP_201_CREATED, responses=DUPLICATE)
+def add_book(body: BookCreate, db: Session = Depends(get_db)) -> BookOut:
+    with book_errors():
+        return BookOut.model_validate(books.add_book(db, body.title, body.author, body.subject))
+
+
+@managing.patch("/{book_id}", responses=NOT_FOUND | DUPLICATE)
 def edit_book(book_id: BookId, body: BookUpdate, db: Session = Depends(get_db)) -> BookOut:
     with book_errors():
         changes = body.model_dump(exclude_unset=True)
         return BookOut.model_validate(books.edit_book(db, book_id, changes))
 
 
-@router.post("/{book_id}/retire", responses=NOT_FOUND)
+@managing.post("/{book_id}/retire", responses=NOT_FOUND)
 def retire_book(book_id: BookId, db: Session = Depends(get_db)) -> BookOut:
     with book_errors():
         return BookOut.model_validate(books.set_retired(db, book_id, True))
 
 
-@router.post("/{book_id}/restore", responses=NOT_FOUND)
+@managing.post("/{book_id}/restore", responses=NOT_FOUND)
 def restore_book(book_id: BookId, db: Session = Depends(get_db)) -> BookOut:
     with book_errors():
         return BookOut.model_validate(books.set_retired(db, book_id, False))

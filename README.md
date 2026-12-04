@@ -210,19 +210,27 @@ update public.profiles set is_active = false where email = 'name@dnsc.edu.ph';
 update public.profiles set student_id = null where email = 'name@dnsc.edu.ph';
 ```
 
-### Catalog (staff only)
-Students get `403`.
+### Catalog
+Every active account with a profile can search and read books. Only librarians and admins can change the catalog; students get `403`. Students never see retired books, and asking for one by ID gives `404`.
 
 | Method and path | Does | Success |
 |---|---|---|
 | `POST /books` with `title`, `author`, `subject` | Add a book | `201` |
-| `GET /books?page=1&page_size=20` | List books, retired ones too, by title. At most 100 a page. | `200` |
+| `GET /books?q=data&page=1&page_size=20` | Search and list books, by title. At most 100 a page. | `200` |
 | `GET /books/{id}` | One book | `200` |
 | `PATCH /books/{id}` with any of `title`, `author`, `subject` | Edit | `200` |
 | `POST /books/{id}/retire` | Retire. Repeating it changes nothing. | `200` |
 | `POST /books/{id}/restore` | Bring back. Repeating it changes nothing. | `200` |
 
-A book has `id`, `title`, `author`, `subject`, `copies_total` (always 5), `is_retired`, `ol_work_key`, and `cover_id`. The list returns `items`, `total`, `page`, and `page_size`.
+The list also takes these, all optional, and a book must match every one sent:
+
+| Input | Meaning |
+|---|---|
+| `q` | Text found anywhere in the title or the author, ignoring capital letters. It is matched as one piece, up to 300 characters. |
+| `subject` | One subject |
+| `available_only` | `true` shows only books with a copy available |
+
+A book has `id`, `title`, `author`, `subject`, `copies_total` (always 5), `copies_available` (5, or 0 when retired, until borrowing exists), `is_retired`, `ol_work_key`, and `cover_id`. The list returns `items`, `total`, `page`, and `page_size`.
 
 Title and author are 1 to 300 characters, and extra spaces are removed. Two books cannot have the same title and author, ignoring capital letters, even if one is retired (`409`). Unknown fields are refused (`422`). An unknown book is `404`. There is no delete.
 
