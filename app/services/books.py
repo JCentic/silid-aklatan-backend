@@ -1,14 +1,16 @@
 """Rules for the catalog. Who may call these is checked by the router."""
 
-from sqlalchemy import func, or_, select
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.book import Book
+from app.models.transaction import WAITING, Status, Transaction
 from app.schemas.book import ImportedBook
 
 TITLE_AUTHOR_INDEX = "uq_books_title_author"
+RETIRED_REASON = "Book retired"
 
 
 class BookNotFoundError(Exception):
@@ -50,9 +52,10 @@ def search_books(
 ) -> tuple[list[Book], int]:
     """One page of the matching books, ordered by title, and how many match in all."""
     filters = []
-    # Phase 11: "available only" must also leave out books with every copy taken.
     if available_only or not include_retired:
         filters.append(Book.is_retired.is_(False))
+    if available_only:
+        filters.append(Book.copies_total > Book.copies_held)
     if subject:
         filters.append(Book.subject == subject)
     if q:
@@ -112,9 +115,20 @@ def add_imported(db: Session, records: list[ImportedBook]) -> int:
 
 
 def set_retired(db: Session, book_id: int, retired: bool) -> Book:
-    """Retire or restore. Doing it twice changes nothing."""
-    # Phase 11: retiring must also reject the book's waiting requests.
+    """Retire or restore. Doing it twice changes nothing.
+
+    Retiring also rejects the book's waiting records. Borrowed copies are left
+    to be returned. Restoring does not bring rejected records back.
+    """
+    # Lock the book first, so no new request can slip in while it is retired.
+    db.execute(select(Book.id).where(Book.id == book_id).with_for_update())
     book = get_book(db, book_id)
     book.is_retired = retired
+    if retired:
+        db.execute(
+            update(Transaction)
+            .where(Transaction.book_id == book_id, Transaction.status.in_(WAITING))
+            .values(status=Status.REJECTED, reason=RETIRED_REASON)
+        )
     save(db)
     return book

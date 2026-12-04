@@ -219,7 +219,7 @@ Every active account with a profile can search and read books. Only librarians a
 | `GET /books?q=data&page=1&page_size=20` | Search and list books, by title. At most 100 a page. | `200` |
 | `GET /books/{id}` | One book | `200` |
 | `PATCH /books/{id}` with any of `title`, `author`, `subject` | Edit | `200` |
-| `POST /books/{id}/retire` | Retire. Repeating it changes nothing. | `200` |
+| `POST /books/{id}/retire` | Retire, and reject the book's `Requested` and `Ready for pickup` records. Repeating it changes nothing. | `200` |
 | `POST /books/{id}/restore` | Bring back. Repeating it changes nothing. | `200` |
 
 The list also takes these, all optional, and a book must match every one sent:
@@ -230,11 +230,32 @@ The list also takes these, all optional, and a book must match every one sent:
 | `subject` | One subject |
 | `available_only` | `true` shows only books with a copy available |
 
-A book has `id`, `title`, `author`, `subject`, `copies_total` (always 5), `copies_available` (5, or 0 when retired, until borrowing exists), `is_retired`, `ol_work_key`, and `cover_id`. The list returns `items`, `total`, `page`, and `page_size`.
+A book has `id`, `title`, `author`, `subject`, `copies_total` (always 5), `copies_available` (`copies_total` minus the copies held by borrow records, or 0 when retired), `is_retired`, `ol_work_key`, and `cover_id`. The list returns `items`, `total`, `page`, and `page_size`.
 
 Title and author are 1 to 300 characters, and extra spaces are removed. Two books cannot have the same title and author, ignoring capital letters, even if one is retired (`409`). Unknown fields are refused (`422`). An unknown book is `404`. There is no delete.
 
 The allowed subjects are in `app/models/book.py` and on the `/docs` page.
+
+### Borrowing
+Only active students can use these. Staff get `403`. Their pages for handling requests are not built yet.
+
+| Method and path | Does | Success |
+|---|---|---|
+| `POST /borrow-requests` with `book_id` | Request one book. A saved student ID is needed. | `201` |
+| `POST /borrow-requests/{id}/cancel` | Cancel your own `Requested` or `Ready for pickup` record. Repeating it changes nothing. | `200` |
+| `GET /me/borrowings?active=true&page=1&page_size=20` | Your own records, newest first. `active` keeps those holding a copy. | `200` |
+
+A student holds at most 3 books, 1 copy of a title, and a title is held by at most `copies_total` students. `Requested`, `Ready for pickup`, and `Borrowed` records hold a copy. A request is checked and saved in one transaction that locks the student's row, then the book's row, so two requests at the same moment cannot pass a limit.
+
+| Answer | `detail` |
+|---|---|
+| `409` | `Save your student ID first` |
+| `404` | `Book not found` (unknown or retired) |
+| `409` | `You already have this book` |
+| `409` | `You can have at most 3 books at a time` |
+| `409` | `No copy of this book is left` |
+| `404` | `Borrow record not found` (unknown, or another student's) |
+| `409` | `This record cannot be cancelled` |
 
 Demo accounts are made in Supabase under **Authentication**, as confirmed users with a password and a `@dnsc.edu.ph` address.
 

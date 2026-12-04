@@ -86,6 +86,6 @@ def database(migrated_database: str) -> Iterator[Engine]:
     """The test database with empty tables."""
     engine = create_engine(migrated_database, hide_parameters=True)
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE public.profiles, public.books RESTART IDENTITY"))
+        connection.execute(text("TRUNCATE public.transactions, public.profiles, public.books RESTART IDENTITY"))
     yield engine
     engine.dispose()

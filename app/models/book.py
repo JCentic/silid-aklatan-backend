@@ -9,11 +9,13 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    select,
     text,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, column_property, mapped_column
 
 from app.database import Base
+from app.models.transaction import HOLDING, Transaction
 
 # Every title is sample stock with this many copies.
 COPIES_PER_BOOK = 5
@@ -63,7 +65,16 @@ class Book(Base):
     cover_id: Mapped[int | None]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
+    # Counted by the database in the same query that reads the books, so a page
+    # of books needs no extra query for each one.
+    copies_held: Mapped[int] = column_property(
+        select(func.count(Transaction.id))
+        .where(Transaction.book_id == id, Transaction.status.in_(HOLDING))
+        .correlate_except(Transaction)
+        .scalar_subquery()
+    )
+
     @property
     def copies_available(self) -> int:
-        """Phase 11 must subtract the copies that borrow records are holding."""
-        return 0 if self.is_retired else self.copies_total
+        """The copies a student could still request."""
+        return 0 if self.is_retired else max(self.copies_total - self.copies_held, 0)
