@@ -1,0 +1,88 @@
+{
+ "numFound": 56155,
+ "start": 0,
+ "docs": [
+  {
+   "key": "/works/OL17192141W",
+   "author_name": [
+    "Al Sweigart"
+   ],
+   "cover_i": 7363640,
+   "editions": {
+    "numFound": 5,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "Automate the Boring Stuff with Python",
+      "language": [
+       "eng"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "/works/OL3510570W",
+   "author_name": [
+    "Frederick P. Brooks"
+   ],
+   "cover_i": 6915361,
+   "editions": {
+    "numFound": 10,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "The Mythical Man-Month",
+      "language": [
+       "eng"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "/works/OL3267304W",
+   "author_name": [
+    "Harold Abelson",
+    "Gerald Jay Sussman",
+    "Julie Sussman"
+   ],
+   "cover_i": 149338,
+   "editions": {
+    "numFound": 5,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "Structure and interpretation of computer programs",
+      "language": [
+       "eng"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "key": "/works/OL3233592W",
+   "author_name": [
+    "K. N. King"
+   ],
+   "cover_i": 252635,
+   "editions": {
+    "numFound": 5,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+     {
+      "title": "C programming",
+      "language": [
+       "eng"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

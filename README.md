@@ -250,6 +250,33 @@ Errors use `{"detail": ...}`:
 
 The logs for unexpected errors show the error type and where it happened, not its text.
 
+## Book import
+The fetch script asks Open Library for books and saves them to a data file. It does not touch a database. It sends at most 1 request a second, identifies itself with the app name only, and stops at the first error or refusal without saving.
+
+A small trial, 3 books for each subject:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.fetch_books --per-subject 3 --output data/books-trial.json
+```
+
+The full fetch, saved to `data/books.json`:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.fetch_books
+```
+
+Titles come from the English edition. Story books are left out of every subject except English, and at most 3 authors are kept.
+
+It does not overwrite an existing file unless you add `--replace`. Check the file by hand: some books may be in the wrong subject. Commit `data/books.json`, not the trial file. 
+### Load the file into the database
+The load script reads the data file and never calls Open Library. It uses the database in `DATABASE_URL`.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.load_books --file data/books-trial.json
+```
+
+Without `--file`, it loads `data/books.json`. It only adds books: one whose work key, or title and author, is already saved is skipped, so running it twice adds nothing. One wrong record, or any database failure, means nothing is saved. A database that is not on your computer is refused unless you add `--allow-remote`; do that only after the file is checked and the load into Supabase is approved.
+
 ## Run the tests
 Install the test packages once. This also installs the app's packages.
 
@@ -276,5 +303,6 @@ Create a folder only when a phase needs it.
 | `app/services/` | The rules of each feature, such as the borrow limits |
 | `app/models/` | Database tables |
 | `app/schemas/` | The shapes of requests and responses |
+| `scripts/` | Scripts a developer runs by hand, such as the book import |
 | `tests/` | Tests |
 | `alembic/` | Database migrations |

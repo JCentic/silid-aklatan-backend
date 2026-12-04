@@ -1,10 +1,12 @@
 """Rules for the catalog. Who may call these is checked by the router."""
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.book import Book
+from app.schemas.book import ImportedBook
 
 TITLE_AUTHOR_INDEX = "uq_books_title_author"
 
@@ -87,6 +89,26 @@ def edit_book(db: Session, book_id: int, changes: dict[str, str]) -> Book:
         setattr(book, name, value)
     save(db)
     return book
+
+
+def add_imported(db: Session, records: list[ImportedBook]) -> int:
+    """Add the books that are not saved yet, all together or not at all.
+
+    A saved book is never changed. A record is skipped when its work key, or its
+    title and author, is already there, even on a retired or hand-added book.
+    """
+    added = 0
+    for record in records:
+        statement = (
+            insert(Book)
+            .values(**record.model_dump(mode="json"))
+            .on_conflict_do_nothing()
+            .returning(Book.id)
+        )
+        if db.scalar(statement) is not None:
+            added += 1
+    db.commit()
+    return added
 
 
 def set_retired(db: Session, book_id: int, retired: bool) -> Book:
