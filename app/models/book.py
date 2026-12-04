@@ -62,3 +62,8 @@ class Book(Base):
     ol_work_key: Mapped[str | None] = mapped_column(Text)  # Empty for books added by hand.
     cover_id: Mapped[int | None]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    @property
+    def copies_available(self) -> int:
+        """Phase 11 must subtract the copies that borrow records are holding."""
+        return 0 if self.is_retired else self.copies_total

@@ -14,10 +14,9 @@ from tests.test_profiles import api, change, run_together, signed_in  # noqa: F4
 SUBJECT = Subject.COMPUTING.value
 NEW_BOOK = {"title": "Clean Code", "author": "Robert C. Martin", "subject": SUBJECT}
 
-ENDPOINTS = [
+# The endpoints that change the catalog. Reading is tested in test_book_search.py.
+WRITE_ENDPOINTS = [
     ("POST", "/books"),
-    ("GET", "/books"),
-    ("GET", "/books/1"),
     ("PATCH", "/books/1"),
     ("POST", "/books/1/retire"),
     ("POST", "/books/1/restore"),
@@ -64,7 +63,7 @@ def test_staff_can_use_every_endpoint(
     assert api.post("/books/1/restore", headers=headers).status_code == 200
 
 
-@pytest.mark.parametrize(("method", "path"), ENDPOINTS)
+@pytest.mark.parametrize(("method", "path"), WRITE_ENDPOINTS)
 @pytest.mark.parametrize(
     ("state", "status_code"),
     [("signed-out", 401), ("no-profile", 409), ("student", 403), ("not-active", 403)],
@@ -101,6 +100,7 @@ def test_a_new_book_has_five_copies_and_clean_text(staff: TestClient) -> None:
         "id": 1,
         **NEW_BOOK,
         "copies_total": 5,
+        "copies_available": 5,
         "is_retired": False,
         "ol_work_key": None,
         "cover_id": None,

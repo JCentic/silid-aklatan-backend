@@ -22,6 +22,10 @@ BookText = Annotated[
 ]
 
 
+# What someone types in the search box. It is cleaned the same way as a title.
+SearchText = Annotated[str | None, BeforeValidator(clean_text)]
+
+
 class BookCreate(BaseModel):
     # Unknown fields, such as copies_total, are refused.
     model_config = ConfigDict(extra="forbid")
@@ -57,6 +61,7 @@ class BookOut(BaseModel):
     author: str
     subject: str
     copies_total: int
+    copies_available: int
     is_retired: bool
     ol_work_key: str | None
     cover_id: int | None
