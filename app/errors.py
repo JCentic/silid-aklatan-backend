@@ -3,6 +3,8 @@
 import logging
 import traceback
 
+from fastapi.exceptions import RequestValidationError
+from starlette.requests import Request
 from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -19,6 +21,17 @@ def describe_safely(error: BaseException) -> str:
         for frame in reversed(traceback.extract_tb(error.__traceback__))
     )
     return f"{type(error).__name__} at {places}"
+
+
+async def hide_input_in_validation_error(
+    request: Request, error: RequestValidationError
+) -> JSONResponse:
+    """The usual 422 answer, without repeating what was sent, such as a student ID."""
+    problems = [
+        {"type": item["type"], "loc": list(item["loc"]), "msg": item["msg"]}
+        for item in error.errors()
+    ]
+    return JSONResponse({"detail": problems}, status_code=422)
 
 
 class UnexpectedErrorMiddleware:
