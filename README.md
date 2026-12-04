@@ -210,6 +210,24 @@ update public.profiles set is_active = false where email = 'name@dnsc.edu.ph';
 update public.profiles set student_id = null where email = 'name@dnsc.edu.ph';
 ```
 
+### Catalog (staff only)
+Students get `403`.
+
+| Method and path | Does | Success |
+|---|---|---|
+| `POST /books` with `title`, `author`, `subject` | Add a book | `201` |
+| `GET /books?page=1&page_size=20` | List books, retired ones too, by title. At most 100 a page. | `200` |
+| `GET /books/{id}` | One book | `200` |
+| `PATCH /books/{id}` with any of `title`, `author`, `subject` | Edit | `200` |
+| `POST /books/{id}/retire` | Retire. Repeating it changes nothing. | `200` |
+| `POST /books/{id}/restore` | Bring back. Repeating it changes nothing. | `200` |
+
+A book has `id`, `title`, `author`, `subject`, `copies_total` (always 5), `is_retired`, `ol_work_key`, and `cover_id`. The list returns `items`, `total`, `page`, and `page_size`.
+
+Title and author are 1 to 300 characters, and extra spaces are removed. Two books cannot have the same title and author, ignoring capital letters, even if one is retired (`409`). Unknown fields are refused (`422`). An unknown book is `404`. There is no delete.
+
+The allowed subjects are in `app/models/book.py` and on the `/docs` page.
+
 Demo accounts are made in Supabase under **Authentication**, as confirmed users with a password and a `@dnsc.edu.ph` address.
 
 The backend checks the token with Supabase's public keys and does not ask Supabase about each request. A token therefore keeps working until it expires, even if the user was signed out or deleted.

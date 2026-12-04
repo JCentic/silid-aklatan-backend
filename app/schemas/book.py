@@ -1,0 +1,69 @@
+from typing import Annotated, Any
+
+from pydantic import BaseModel, BeforeValidator, ConfigDict, StringConstraints, model_validator
+
+from app.models.book import Subject
+
+MAX_TEXT_LENGTH = 300
+
+
+def clean_text(value: Any) -> Any:
+    """Trim the ends and make repeated spaces one. The phase 10 import must use this too."""
+    if not isinstance(value, str):
+        return value
+    # PostgreSQL cannot save the zero character.
+    return " ".join(value.replace("\x00", "").split())
+
+
+BookText = Annotated[
+    str,
+    BeforeValidator(clean_text),
+    StringConstraints(min_length=1, max_length=MAX_TEXT_LENGTH),
+]
+
+
+class BookCreate(BaseModel):
+    # Unknown fields, such as copies_total, are refused.
+    model_config = ConfigDict(extra="forbid")
+
+    title: BookText
+    author: BookText
+    subject: Subject
+
+
+class BookUpdate(BaseModel):
+    """Only the fields that are sent are changed."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: BookText | None = None
+    author: BookText | None = None
+    subject: Subject | None = None
+
+    @model_validator(mode="after")
+    def check_something_changes(self) -> "BookUpdate":
+        if not self.model_fields_set:
+            raise ValueError("send at least one field to change")
+        if any(getattr(self, name) is None for name in self.model_fields_set):
+            raise ValueError("a field cannot be set to null")
+        return self
+
+
+class BookOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    author: str
+    subject: str
+    copies_total: int
+    is_retired: bool
+    ol_work_key: str | None
+    cover_id: int | None
+
+
+class BookPage(BaseModel):
+    items: list[BookOut]
+    total: int
+    page: int
+    page_size: int
