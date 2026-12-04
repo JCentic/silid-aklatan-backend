@@ -11,3 +11,6 @@ __pycache__/
 *.py[cod]
 
 docs
+
+# A trial book fetch. The checked file, data/books.json, is committed.
+data/books-trial.json

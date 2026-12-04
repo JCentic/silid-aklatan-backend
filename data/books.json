@@ -1,0 +1,3768 @@
+[
+ {
+  "title": "Automate the Boring Stuff with Python",
+  "author": "Al Sweigart",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17192141W",
+  "cover_id": 7363640
+ },
+ {
+  "title": "The Mythical Man-Month",
+  "author": "Frederick P. Brooks",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3510570W",
+  "cover_id": 10653425
+ },
+ {
+  "title": "Structure and interpretation of computer programs",
+  "author": "Harold Abelson, Gerald Jay Sussman, Julie Sussman",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3267304W",
+  "cover_id": 6808441
+ },
+ {
+  "title": "C programming",
+  "author": "K. N. King",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3233592W",
+  "cover_id": 252635
+ },
+ {
+  "title": "PHP and MySQL",
+  "author": "Jon Duckett",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL20799566W",
+  "cover_id": 12403242
+ },
+ {
+  "title": "C++",
+  "author": "Paul J. Deitel, Harvey M. Deitel",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL7943176W",
+  "cover_id": 15113243
+ },
+ {
+  "title": "The C++ programming language",
+  "author": "Bjarne Stroustrup",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL53184W",
+  "cover_id": 136583
+ },
+ {
+  "title": "Introducing Computers",
+  "author": "Robert H. Blissmer",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3155000W",
+  "cover_id": 10576611
+ },
+ {
+  "title": "Programming in ANSI C",
+  "author": "E. Balagurusamy",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL27275831W",
+  "cover_id": 14819418
+ },
+ {
+  "title": "Beginning programming for dummies",
+  "author": "Wallace Wang, Olivier Engler",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL58316W",
+  "cover_id": 6381686
+ },
+ {
+  "title": "Python Crash Course",
+  "author": "Eric Matthes",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17920482W",
+  "cover_id": 8245395
+ },
+ {
+  "title": "You Don't Know JS",
+  "author": "Kyle Simpson",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17825963W",
+  "cover_id": 8117575
+ },
+ {
+  "title": "Programming Pearls (2nd Edition)",
+  "author": "Jon Bentley",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL8021453W",
+  "cover_id": 135673
+ },
+ {
+  "title": "Java",
+  "author": "Herbert Schildt",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL720123W",
+  "cover_id": 66822
+ },
+ {
+  "title": "Let Us C++",
+  "author": "Yashavant Kanetkar",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL9086929W",
+  "cover_id": 6681406
+ },
+ {
+  "title": "Let us C",
+  "author": "Yashavant P. Kanetkar",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17734885W",
+  "cover_id": 15114881
+ },
+ {
+  "title": "The Clean Coder",
+  "author": "Robert C. Martin",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL16298147W",
+  "cover_id": 11311437
+ },
+ {
+  "title": "The Pragmatic Programmer",
+  "author": "Andrew Hunt, Dave Thomas",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL5748544W",
+  "cover_id": 15136784
+ },
+ {
+  "title": "Coders at work",
+  "author": "Peter Seibel",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL16301038W",
+  "cover_id": 8629389
+ },
+ {
+  "title": "C how to program",
+  "author": "Paul J. Deitel, Harvey M. Deitel",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL7943173W",
+  "cover_id": 11603839
+ },
+ {
+  "title": "Eloquent Javascript",
+  "author": "Marijn Haverbeke",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL15444205W",
+  "cover_id": 12995869
+ },
+ {
+  "title": "Head First Design Patterns",
+  "author": "Eric Freeman, Elisabeth Freeman, Kathy Sierra",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL16942701W",
+  "cover_id": 13345163
+ },
+ {
+  "title": "JavaScript",
+  "author": "David Flanagan",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL1643770W",
+  "cover_id": 15087914
+ },
+ {
+  "title": "Introduction to Java programming",
+  "author": "Y. Daniel Liang",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL114676W",
+  "cover_id": 85920
+ },
+ {
+  "title": "Clean Architecture",
+  "author": "Robert C. Martin",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19809141W",
+  "cover_id": 15093860
+ },
+ {
+  "title": "Java for dummies",
+  "author": "Barry A. Burd",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3372608W",
+  "cover_id": 7182720
+ },
+ {
+  "title": "The psychology of computer programming",
+  "author": "Gerald M. Weinberg",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL1958820W",
+  "cover_id": 711892
+ },
+ {
+  "title": "The Little Schemer",
+  "author": "Daniel P. Friedman, Matthias Felleisen",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2938928W",
+  "cover_id": 151510
+ },
+ {
+  "title": "Java how to program",
+  "author": "Paul J. Deitel, Harvey M. Deitel",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19543270W",
+  "cover_id": 12681208
+ },
+ {
+  "title": "Introduction to Algorithms",
+  "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL4781294W",
+  "cover_id": 6709987
+ },
+ {
+  "title": "Grokking Algorithms",
+  "author": "Aditya Y. Bhargava",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19546865W",
+  "cover_id": 15239913
+ },
+ {
+  "title": "Python",
+  "author": "Byron Francis",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL27302751W",
+  "cover_id": 12634681
+ },
+ {
+  "title": "SQL for dummies",
+  "author": "Allen G. Taylor, Reinhard Engel",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2035966W",
+  "cover_id": 520412
+ },
+ {
+  "title": "Introduction to C Programming",
+  "author": "Reema Thareja",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL21090538W",
+  "cover_id": 13841415
+ },
+ {
+  "title": "Mastering Blockchain",
+  "author": "Imran Bashir",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17802010W",
+  "cover_id": 13551221
+ },
+ {
+  "title": "Cracking the coding interview",
+  "author": "Gayle Laakmann McDowell",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL16816263W",
+  "cover_id": 8633709
+ },
+ {
+  "title": "Rust Programming Language",
+  "author": "Steve Klabnik, Carol Nichols",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19080231W",
+  "cover_id": 11299396
+ },
+ {
+  "title": "The Go programming language",
+  "author": "Alan A. A. Donovan, Brian W. Kernighan",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17348524W",
+  "cover_id": 12486652
+ },
+ {
+  "title": "Core Python programming",
+  "author": "Wesley Chun",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL12409294W",
+  "cover_id": 10297243
+ },
+ {
+  "title": "Teach yourself C++",
+  "author": "Herbert Schildt",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL720121W",
+  "cover_id": 66831
+ },
+ {
+  "title": "Code",
+  "author": "Charles Petzold",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL1972516W",
+  "cover_id": 11346602
+ },
+ {
+  "title": "Software engineering",
+  "author": "Ian Sommerville, Sommerville, Ian.",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2960016W",
+  "cover_id": 14839714
+ },
+ {
+  "title": "Java programming",
+  "author": "Joyce Farrell",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3503668W",
+  "cover_id": 14847889
+ },
+ {
+  "title": "Fundamentals of data structures in C",
+  "author": "Ellis Horowitz",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2676164W",
+  "cover_id": 11143904
+ },
+ {
+  "title": "C",
+  "author": "Herbert Schildt",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL720124W",
+  "cover_id": 15236002
+ },
+ {
+  "title": "Let Us C, 3rd. Revised Updated Ed",
+  "author": "Yashavant Kanetkar",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL18457359W",
+  "cover_id": 14617812
+ },
+ {
+  "title": "The self-taught programmer",
+  "author": "Cory Althoff",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19730603W",
+  "cover_id": 14306438
+ },
+ {
+  "title": "JavaScript and jQuery",
+  "author": "Jon Duckett",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17341092W",
+  "cover_id": 7419725
+ },
+ {
+  "title": "JavaScript",
+  "author": "Don Gosselin",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2358086W",
+  "cover_id": 4640505
+ },
+ {
+  "title": "Fundamentals of Programming using Java",
+  "author": "Edward Currie",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL9029736W",
+  "cover_id": 2031875
+ },
+ {
+  "title": "Turbo C Programming for the PC",
+  "author": "Robert Lafore",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2036125W",
+  "cover_id": 13364887
+ },
+ {
+  "title": "Beautiful Code",
+  "author": "Andy Oram, Greg Wilson",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19396663W",
+  "cover_id": 8622062
+ },
+ {
+  "title": "Black Hat Python: Python Programming for Hackers and Pentesters",
+  "author": "Justin Seitz, Tim Arnold",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19547345W",
+  "cover_id": 8513526
+ },
+ {
+  "title": "Technology for Success",
+  "author": "Jennifer Campbell, Barbara Clemens, Steven Freund",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL21337740W",
+  "cover_id": 13200848
+ },
+ {
+  "title": "Operating Systems",
+  "author": "William Stallings",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL1865013W",
+  "cover_id": 82467
+ },
+ {
+  "title": "Excel VBA programming for dummies",
+  "author": "John Walkenbach",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL15170814W",
+  "cover_id": 12644698
+ },
+ {
+  "title": "Fluent Python",
+  "author": "Luciano Ramalho",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19932156W",
+  "cover_id": 10618446
+ },
+ {
+  "title": "Operating systems",
+  "author": "Stuart E. Madnick, John Donovan",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL7001492W",
+  "cover_id": 10528456
+ },
+ {
+  "title": "Big Java",
+  "author": "Cay S. Horstmann",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL449055W",
+  "cover_id": 6382989
+ },
+ {
+  "title": "The Definitive Guide to DAX",
+  "author": "Marco Russo, Alberto Ferrari",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL20803505W",
+  "cover_id": 10147475
+ },
+ {
+  "title": "Fundamentals of Data Structures in C++",
+  "author": "Ellis Horowitz, Sartaj Sahni, Dinesh Mehta",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17362575W",
+  "cover_id": 1672674
+ },
+ {
+  "title": "Introduction to Programming with C++",
+  "author": "Y. Daniel Liang",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL20816838W",
+  "cover_id": 10118456
+ },
+ {
+  "title": "QBasic by example",
+  "author": "Greg M. Perry",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL843948W",
+  "cover_id": 11323838
+ },
+ {
+  "title": "Concepts, Techniques, and Models of Computer Programming",
+  "author": "Peter Van Roy, Seif Haridi",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL16923212W",
+  "cover_id": 150852
+ },
+ {
+  "title": "Computer Fundamentals and Programming in C",
+  "author": "Reema Thareja",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17465036W",
+  "cover_id": 7632294
+ },
+ {
+  "title": "Starting Out with C++ (4th Edition)",
+  "author": "Tony Gaddis",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL5825095W",
+  "cover_id": 1931016
+ },
+ {
+  "title": "Think Python",
+  "author": "Allen B. Downey, Allen Downey",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL16976951W",
+  "cover_id": 14353303
+ },
+ {
+  "title": "An introduction to data structures with applications",
+  "author": "Jean-Paul Tremblay, Paul Gordon Sorenson",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL4777624W",
+  "cover_id": 12300960
+ },
+ {
+  "title": "Object-oriented Programming with C++",
+  "author": "E. Balagurusamy",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL9305390W",
+  "cover_id": 10420384
+ },
+ {
+  "title": "Art of Computer Programming",
+  "author": "Donald Knuth",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL257263W",
+  "cover_id": 14418775
+ },
+ {
+  "title": "Python for dummies",
+  "author": "Stef Maruch, Aahz Maruch",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL8232424W",
+  "cover_id": 8712020
+ },
+ {
+  "title": "PHP",
+  "author": "Steven Holzner",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL102170W",
+  "cover_id": 2316534
+ },
+ {
+  "title": "Data structures & algorithm analysis in C++",
+  "author": "Mark Allen Weiss",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL1958940W",
+  "cover_id": 134605
+ },
+ {
+  "title": "Intro to Python",
+  "author": "Paul J. Deitel, Harvey M. Deitel",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL19541895W",
+  "cover_id": 15112914
+ },
+ {
+  "title": "Data structures using C and C++",
+  "author": "Yedidyah Langsam",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL18184161W",
+  "cover_id": 15091803
+ },
+ {
+  "title": "System Design Interview - an Insider's Guide, Second Edition",
+  "author": "Alex Xu, Sahn Lam",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL21947791W",
+  "cover_id": 11916707
+ },
+ {
+  "title": "Advanced C programming by example",
+  "author": "John W. Perry",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2706152W",
+  "cover_id": 1275232
+ },
+ {
+  "title": "Python programming",
+  "author": "John M. Zelle",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL6037340W",
+  "cover_id": 935554
+ },
+ {
+  "title": "Python for Kids",
+  "author": "Jason R. Briggs",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL17530235W",
+  "cover_id": 9144057
+ },
+ {
+  "title": "Paradigms of Artificial Intelligence Programming",
+  "author": "Peter Norvig",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL4115690W",
+  "cover_id": 784061
+ },
+ {
+  "title": "Think Like a Programmer, Python Edition",
+  "author": "V. Anton Spraul",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL21309839W",
+  "cover_id": 11917842
+ },
+ {
+  "title": "Beginning programming with Java",
+  "author": "Barry A. Burd",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3372614W",
+  "cover_id": 14444160
+ },
+ {
+  "title": "C# in Depth",
+  "author": "Jon Skeet",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL8955989W",
+  "cover_id": 15236888
+ },
+ {
+  "title": "UNIX System Programming Using C++",
+  "author": "Terrence Chan",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3288390W",
+  "cover_id": 9674019
+ },
+ {
+  "title": "Software testing techniques",
+  "author": "Boris Beizer",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL3523179W",
+  "cover_id": 8100533
+ },
+ {
+  "title": "Python All-In-One for Dummies",
+  "author": "John Shovic, Alan Simpson",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL20520768W",
+  "cover_id": 12421050
+ },
+ {
+  "title": "Teach yourself --C⁺⁺",
+  "author": "Al Stevens",
+  "subject": "Computing and Information Technology",
+  "ol_work_key": "/works/OL2041003W",
+  "cover_id": 9776322
+ },
+ {
+  "title": "Classroom instruction and management",
+  "author": "Richard Arends",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL2700162W",
+  "cover_id": 53235
+ },
+ {
+  "title": "Strategies for effective teaching",
+  "author": "Allan C. Ornstein",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL471158W",
+  "cover_id": 1342717
+ },
+ {
+  "title": "Authentic classroom management",
+  "author": "Barbara Larrivee",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL4292814W",
+  "cover_id": 1145879
+ },
+ {
+  "title": "Building classroom discipline",
+  "author": "C. M. Charles",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL2661082W",
+  "cover_id": 9716097
+ },
+ {
+  "title": "Educational Psychology",
+  "author": "Jeanne Ellis Ormrod",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL23464W",
+  "cover_id": 1102727
+ },
+ {
+  "title": "Classroom management",
+  "author": "Howard Norman Sloane",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL6580442W",
+  "cover_id": 8446762
+ },
+ {
+  "title": "Looking in Classrooms (10th Edition)",
+  "author": "Jere E. Brophy",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL15000779W",
+  "cover_id": 1146540
+ },
+ {
+  "title": "Beyond discipline",
+  "author": "Alfie Kohn",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1908439W",
+  "cover_id": 660901
+ },
+ {
+  "title": "Cooperative Discipline",
+  "author": "Linda Albert",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL3003531W",
+  "cover_id": 9478577
+ },
+ {
+  "title": "Classroom management techniques",
+  "author": "Jim Scrivener",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL16184190W",
+  "cover_id": 13510096
+ },
+ {
+  "title": "Classroom management",
+  "author": "Martin Henley",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1907775W",
+  "cover_id": 9294005
+ },
+ {
+  "title": "Classroom discipline and management",
+  "author": "Clifford H. Edwards",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL67727W",
+  "cover_id": 12942315
+ },
+ {
+  "title": "Take Control of the Noisy Class",
+  "author": "Rob Plevin",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL21123888W",
+  "cover_id": 12501257
+ },
+ {
+  "title": "Challenging behavior in young children",
+  "author": "Barbara Kaiser, Judy Sklar Rasminsky",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL11967417W",
+  "cover_id": 10344748
+ },
+ {
+  "title": "What Really Works in Special and Inclusive Education",
+  "author": "David R. Mitchell",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL271976W",
+  "cover_id": 2414492
+ },
+ {
+  "title": "Essential teaching skills",
+  "author": "Chris Kyriacou",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL4213963W",
+  "cover_id": 10316940
+ },
+ {
+  "title": "Tools for teaching",
+  "author": "Fredric H. Jones",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL4958894W",
+  "cover_id": 728992
+ },
+ {
+  "title": "Design for how people learn",
+  "author": "Julie Dirksen",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL16703370W",
+  "cover_id": 9563801
+ },
+ {
+  "title": "Teaching Strategies",
+  "author": "Donald C. Orlich",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL3253596W",
+  "cover_id": 4640231
+ },
+ {
+  "title": "Classroom Management Book",
+  "author": "Sarah F. Jondahl, Harry K. Wong, Rosemary T. Wong",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL24320121W",
+  "cover_id": 10838631
+ },
+ {
+  "title": "Methods for teaching",
+  "author": "David Jacobsen, Paul Eggen, Donald Kauchak",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL15832032W",
+  "cover_id": 4956359
+ },
+ {
+  "title": "What Great Teachers Do Differently",
+  "author": "Todd Whitaker",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL20751969W",
+  "cover_id": 13268254
+ },
+ {
+  "title": "Discipline without tears",
+  "author": "Dreikurs, Rudolf",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1973066W",
+  "cover_id": 9670908
+ },
+ {
+  "title": "Classroom Management",
+  "author": "Johanna Kasin Lemlech",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL722285W",
+  "cover_id": 12545652
+ },
+ {
+  "title": "Getting the buggers to behave",
+  "author": "Sue Cowley",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL15507757W",
+  "cover_id": 8654064
+ },
+ {
+  "title": "Applied behavior analysis for teachers",
+  "author": "Paul Alberto",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1880821W",
+  "cover_id": 1106134
+ },
+ {
+  "title": "Classroom Management",
+  "author": "Bonnie Williamson",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL2022396W",
+  "cover_id": 1679327
+ },
+ {
+  "title": "Creating Safe and Supportive Schools and Fostering Students' Mental Health",
+  "author": "Michael L. Sulkowski",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL20251600W",
+  "cover_id": 8907717
+ },
+ {
+  "title": "Seven Simple Secrets",
+  "author": "Annette Breaux, Todd Whitaker",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL21298999W",
+  "cover_id": 13640028
+ },
+ {
+  "title": "Managing the cycle of acting-out behavior in the classroom",
+  "author": "Geoffrey Colvin",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL15838152W",
+  "cover_id": 6801738
+ },
+ {
+  "title": "Handbook of Applied Behavior Analysis",
+  "author": "Wayne W. Fisher",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL16125952W",
+  "cover_id": 14370309
+ },
+ {
+  "title": "Managing classroom behavior using positive behavior supports",
+  "author": "Terrance M. Scott",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL15976955W",
+  "cover_id": 12668180
+ },
+ {
+  "title": "The Inclusive Classroom",
+  "author": "Margo A. Mastropieri, Thomas E. Scruggs",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL21317276W",
+  "cover_id": 12423263
+ },
+ {
+  "title": "Classroom Dynamics (Oxford English Resource Books for Teachers)",
+  "author": "Jill Hadfield",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL7996856W",
+  "cover_id": 120601
+ },
+ {
+  "title": "Classroom teaching skills",
+  "author": "Kenneth D. Moore",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1819755W",
+  "cover_id": 4058178
+ },
+ {
+  "title": "Comprehensive Classroom Management",
+  "author": "Vernon Jones, Louise Jones, JONES JONES",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL2649218W",
+  "cover_id": 15191850
+ },
+ {
+  "title": "Classroom Management Simplified",
+  "author": "Elizabeth Breaux",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL8951220W",
+  "cover_id": 1996962
+ },
+ {
+  "title": "Handbook of Classroom Management",
+  "author": "Edmund Emmer, Edward J. Sabornie, Carolyn M. Evertson",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL21246614W",
+  "cover_id": 13512315
+ },
+ {
+  "title": "Solving discipline and classroom management problems",
+  "author": "Charles H. Wolfgang",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1887705W",
+  "cover_id": 1246260
+ },
+ {
+  "title": "Classroom Assessment",
+  "author": "Craig A. Mertler",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL5726642W",
+  "cover_id": 5001761
+ },
+ {
+  "title": "Schoolwide and classroom management",
+  "author": "Len A. Froyen, Annette M. Iverson",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL1880887W",
+  "cover_id": 1114419
+ },
+ {
+  "title": "Effective Classroom Management",
+  "author": "Robert Laslett, Colin J. Smith",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL22054402W",
+  "cover_id": 12707172
+ },
+ {
+  "title": "Universal teaching strategies",
+  "author": "H. Jerome Freiberg",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL3753783W",
+  "cover_id": 3914062
+ },
+ {
+  "title": "Developing children's behaviour in the classroom",
+  "author": "Sonia Burnard",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL2070830W",
+  "cover_id": 1403106
+ },
+ {
+  "title": "Positive psychology for teachers",
+  "author": "Jeremy Swinson",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL16442316W",
+  "cover_id": 12791499
+ },
+ {
+  "title": "Teaching With Love and Logic",
+  "author": "Jim Fay, David Funk",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL29261326W",
+  "cover_id": 721011
+ },
+ {
+  "title": "44 routines that make a difference",
+  "author": "School Renaissance Institute",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL16025185W",
+  "cover_id": 2098837
+ },
+ {
+  "title": "Learning together and alone",
+  "author": "David W. Johnson",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL15041000W",
+  "cover_id": 3937911
+ },
+ {
+  "title": "Principles of Classroom Management",
+  "author": "James Levin, James Nolan",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL21404808W",
+  "cover_id": 1146450
+ },
+ {
+  "title": "Teaching students with special needs in inclusive settings",
+  "author": "Tom E. C. Smith",
+  "subject": "Education and Teaching",
+  "ol_work_key": "/works/OL23789691W",
+  "cover_id": 10598362
+ },
+ {
+  "title": "30 Days to Better English",
+  "author": "Norman Lewis",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL4847873W",
+  "cover_id": 15223438
+ },
+ {
+  "title": "The Elements of Style",
+  "author": "William Strunk, Jr., E. B. White",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL38285W",
+  "cover_id": 10519550
+ },
+ {
+  "title": "English Grammar in Use",
+  "author": "Raymond Murphy",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL19341462W",
+  "cover_id": 8454904
+ },
+ {
+  "title": "The devil's dictionary",
+  "author": "Ambrose Bierce",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL7973273W",
+  "cover_id": 15097118
+ },
+ {
+  "title": "The mother tongue",
+  "author": "Bill Bryson",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL74126W",
+  "cover_id": 12857060
+ },
+ {
+  "title": "Saying what you mean",
+  "author": "Robert Claiborne",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL4466500W",
+  "cover_id": 6688027
+ },
+ {
+  "title": "On writing well",
+  "author": "William Zinsser",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL2742235W",
+  "cover_id": 14648449
+ },
+ {
+  "title": "Idioms and Idiomaticity",
+  "author": "Chitra Fernando",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL4423623W",
+  "cover_id": 2328944
+ },
+ {
+  "title": "Student's Companion",
+  "author": "Wilfred D. Best",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL15845364W",
+  "cover_id": 15144785
+ },
+ {
+  "title": "An abridgment of Murray's English grammar",
+  "author": "Lindley Murray",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL1147650W",
+  "cover_id": 7077453
+ },
+ {
+  "title": "The Blue Book of Grammar and Punctuation (9th Edition)",
+  "author": "Jane Straus",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL8575108W",
+  "cover_id": 1700846
+ },
+ {
+  "title": "The Abolition of Man",
+  "author": "C. S. Lewis",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL71117W",
+  "cover_id": 9321690
+ },
+ {
+  "title": "Eats, shoots & leaves",
+  "author": "Lynne Truss, FRANK McCOURT",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL2793678W",
+  "cover_id": 11068714
+ },
+ {
+  "title": "An introductory English grammar",
+  "author": "Norman C. Stageberg, Dallin D. Oaks",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL520252W",
+  "cover_id": 8267504
+ },
+ {
+  "title": "Longman reading world",
+  "author": "Wendy Body",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL224573W",
+  "cover_id": 2521941
+ },
+ {
+  "title": "The elements of eloquence",
+  "author": "Mark Forsyth",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL19989980W",
+  "cover_id": 12284485
+ },
+ {
+  "title": "The American spelling book",
+  "author": "Noah Webster",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL15333890W",
+  "cover_id": 6368607
+ },
+ {
+  "title": "Style",
+  "author": "Joseph M. Williams, Joseph Bizup, Gregory G. Colomb",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL12199W",
+  "cover_id": 15098597
+ },
+ {
+  "title": "How to Speak and Write Correctly",
+  "author": "Joseph Devlin",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL2255454W",
+  "cover_id": 5151861
+ },
+ {
+  "title": "Wordpower",
+  "author": "Edward de Bono",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL675448W",
+  "cover_id": 11746137
+ },
+ {
+  "title": "Made in America",
+  "author": "Bill Bryson",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL74122W",
+  "cover_id": 14553518
+ },
+ {
+  "title": "Communication Skills, Second Edition",
+  "author": "Sanjay Kumar, Pushp Lata",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL21287977W",
+  "cover_id": 13709732
+ },
+ {
+  "title": "Oxford Advanced Learner's Dictionary",
+  "author": "A. S. Hornby",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL8000723W",
+  "cover_id": 1123257
+ },
+ {
+  "title": "IELTS foundation",
+  "author": "Rachael Roberts",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL9875269W",
+  "cover_id": 11650298
+ },
+ {
+  "title": "A practical English grammar",
+  "author": "A. J. Thomson, A. V. Martinet",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL2198462W",
+  "cover_id": 5036760
+ },
+ {
+  "title": "Revising prose",
+  "author": "Richard A. Lanham",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL158715W",
+  "cover_id": 4167902
+ },
+ {
+  "title": "30 Days to a More Powerful Vocabulary",
+  "author": "Wilfred John Funk, Norman Lewis",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL6799875W",
+  "cover_id": 14862259
+ },
+ {
+  "title": "Understanding and Using English Grammar",
+  "author": "Betty Schrampfer Azar, Stacy A. Hagen",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL2745234W",
+  "cover_id": 92768
+ },
+ {
+  "title": "Oxford Picture Dictionary",
+  "author": "Norma Shapiro, Jayme Adelson-Goldstein",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL20996350W",
+  "cover_id": 13350270
+ },
+ {
+  "title": "English grammar",
+  "author": "Lindley Murray",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL1147651W",
+  "cover_id": 9812917
+ },
+ {
+  "title": "The Martian Chronicles",
+  "author": "Ray Bradbury",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL103134W",
+  "cover_id": 14828149
+ },
+ {
+  "title": "On the Art of Writing",
+  "author": "Arthur Quiller-Couch",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL3863998W",
+  "cover_id": 14634173
+ },
+ {
+  "title": "Essential Grammar in Use Edition with Answers and CD-ROM PB Pack (Grammar in Use)",
+  "author": "Raymond Murphy, Lelio Pallini, Helen Naylor",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL1645784W",
+  "cover_id": 15287964
+ },
+ {
+  "title": "Wordsmith",
+  "author": "Pamela Arlov, Pamela Sh Arlov",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL15834136W",
+  "cover_id": 6798077
+ },
+ {
+  "title": "Classical rhetoric for the modern student",
+  "author": "Edward P. J. Corbett",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL2646557W",
+  "cover_id": 14396340
+ },
+ {
+  "title": "Write it right",
+  "author": "Ambrose Bierce",
+  "subject": "English and Literature",
+  "ol_work_key": "/works/OL7973344W",
+  "cover_id": 14388964
+ },
+ {
+  "title": "Introductory mathematical analysis for business, economics, and the life and social sciences",
+  "author": "Ernest F. Haeussler, Richard S. Paul",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1826387W",
+  "cover_id": 10565368
+ },
+ {
+  "title": "What is mathematics ?",
+  "author": "Richard Courant, Herbert Robbins",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL811195W",
+  "cover_id": 15122833
+ },
+ {
+  "title": "Algorithms to live by",
+  "author": "Brian Christian, Tom Griffiths",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL17357767W",
+  "cover_id": 15148503
+ },
+ {
+  "title": "Discrete mathematics with applications",
+  "author": "Susanna S. Epp, Susanna Epp",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL3502985W",
+  "cover_id": 14393798
+ },
+ {
+  "title": "Calculus",
+  "author": "James Stewart",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL100903W",
+  "cover_id": 9372219
+ },
+ {
+  "title": "How to Lie with Statistics",
+  "author": "Darrell Huff, Irving Geis",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL2975846W",
+  "cover_id": 14983368
+ },
+ {
+  "title": "How to solve it",
+  "author": "George Pólya",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL4569830W",
+  "cover_id": 15177896
+ },
+ {
+  "title": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow",
+  "author": "Aurélien Géron",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL20709638W",
+  "cover_id": 13141163
+ },
+ {
+  "title": "Humble Pi",
+  "author": "Matt Parker",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL20646270W",
+  "cover_id": 15150045
+ },
+ {
+  "title": "How Not to Be Wrong",
+  "author": "Jordan Ellenberg",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL17062668W",
+  "cover_id": 8967603
+ },
+ {
+  "title": "Joy of X",
+  "author": "Steven H. Strogatz",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL16681334W",
+  "cover_id": 12292001
+ },
+ {
+  "title": "Applied mathematics for business, economics, and the social sciences",
+  "author": "Frank S. Budnick",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL4301885W",
+  "cover_id": 14547614
+ },
+ {
+  "title": "Heinemann Mathematics",
+  "author": "Scottish Primary Mathematics Group",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL8112804W",
+  "cover_id": 2417832
+ },
+ {
+  "title": "Algebra 1",
+  "author": "Ron Larson",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL7943059W",
+  "cover_id": 15239237
+ },
+ {
+  "title": "MATHEMATICS FOR THE MILLION",
+  "author": "Lancelot Thomas Hogben",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL95059W",
+  "cover_id": 15014013
+ },
+ {
+  "title": "Mathematical structures for computer science",
+  "author": "Judith L. Gersting",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1922611W",
+  "cover_id": 7136779
+ },
+ {
+  "title": "Discrete mathematics and its applications",
+  "author": "Kenneth H. Rosen",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL31821W",
+  "cover_id": 15162452
+ },
+ {
+  "title": "Mathematics",
+  "author": "McGraw-Hill",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL14996338W",
+  "cover_id": 1089738
+ },
+ {
+  "title": "What If?",
+  "author": "Randall Munroe",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL17095301W",
+  "cover_id": 10312280
+ },
+ {
+  "title": "Mathematical statistics",
+  "author": "John E. Freund",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1945259W",
+  "cover_id": 11677710
+ },
+ {
+  "title": "The Elements of Euclid",
+  "author": "Euclid",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL912133W",
+  "cover_id": 6494525
+ },
+ {
+  "title": "Engineering Mathematics",
+  "author": "Bird, J. O., John Bird",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL894218W",
+  "cover_id": 13115462
+ },
+ {
+  "title": "The Fractal Geometry of Nature",
+  "author": "Benoît B. Mandelbrot, Josep Maria Llosa",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1808391W",
+  "cover_id": 10088996
+ },
+ {
+  "title": "Newton's Principia",
+  "author": "Sir Isaac Newton",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL104736W",
+  "cover_id": 6257347
+ },
+ {
+  "title": "Using and Understanding Mathematics",
+  "author": "Jeffrey O. Bennett, William L. Briggs",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1807942W",
+  "cover_id": 14424282
+ },
+ {
+  "title": "A course of pure mathematics",
+  "author": "G. H. Hardy, T. W. Körner",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL9331625W",
+  "cover_id": 6333309
+ },
+ {
+  "title": "The Mathematical Experience",
+  "author": "Philip J. Davis, Reuben Hersh, Elena Anne Marchisotto",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL2907624W",
+  "cover_id": 13133165
+ },
+ {
+  "title": "Mathematics, with applications in management and economics",
+  "author": "Earl K. Bowen",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL5285958W",
+  "cover_id": 9897089
+ },
+ {
+  "title": "Mathematical Methods in the Physical Sciences",
+  "author": "Mary L. Boas, Mary Layne Boas",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL5588653W",
+  "cover_id": 14429262
+ },
+ {
+  "title": "Calculus Made Easy",
+  "author": "Silvanus Phillips Thompson",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1084219W",
+  "cover_id": 13097144
+ },
+ {
+  "title": "Mathematics and Plausible Reasoning, Volume 1",
+  "author": "George Pólya",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1213680W",
+  "cover_id": 14495095
+ },
+ {
+  "title": "Principia mathematica",
+  "author": "Alfred North Whitehead, Bertrand Russell",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1133702W",
+  "cover_id": 9792174
+ },
+ {
+  "title": "Understanding symbolic logic",
+  "author": "Virginia Klenk, Markosian",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL3947083W",
+  "cover_id": 12616177
+ },
+ {
+  "title": "Calculus: Multivariable",
+  "author": "Howard Anton, Howard A. Anton, Irl Bivens",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL485863W",
+  "cover_id": 12642824
+ },
+ {
+  "title": "Introduction to probability and statistics",
+  "author": "William Mendenhall",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1862984W",
+  "cover_id": 14989820
+ },
+ {
+  "title": "Calculus with analytic geometry",
+  "author": "Murray H. Protter, Philip E. Protter",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL1870001W",
+  "cover_id": 4787226
+ },
+ {
+  "title": "Advanced engineering mathematics",
+  "author": "Erwin Kreyszig",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL19823928W",
+  "cover_id": 8614021
+ },
+ {
+  "title": "Spectrum maths",
+  "author": "Dave Kirkby",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL8197157W",
+  "cover_id": 14403045
+ },
+ {
+  "title": "Data Science",
+  "author": "Tiffany-Anne Timbers, Trevor Campbell, Melissa Lee",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL26768447W",
+  "cover_id": 14849808
+ },
+ {
+  "title": "Everything You Need to Ace Math in One Big Fat Notebook",
+  "author": "Workman Publishing Company Staff",
+  "subject": "Mathematics",
+  "ol_work_key": "/works/OL20667824W",
+  "cover_id": 9335837
+ },
+ {
+  "title": "Campbell biology",
+  "author": "Lisa A. Urry, Michael L. Cain, Steven A. Wasserman",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL19669698W",
+  "cover_id": 14421251
+ },
+ {
+  "title": "Biology",
+  "author": "Cecie Starr, Christine Evers, Lisa Starr",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1975314W",
+  "cover_id": 12653955
+ },
+ {
+  "title": "International Review of Cell and Molecular Biology",
+  "author": "Kwang W. Jeon",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL21015217W",
+  "cover_id": 11653976
+ },
+ {
+  "title": "Biology",
+  "author": "Neil Allison Campbell, Lawrence G. Mitchell, Jane B. Reece",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1983083W",
+  "cover_id": 7413252
+ },
+ {
+  "title": "Inquiry into Life",
+  "author": "Sylvia S. Mader, Mader, Michael Windelspecht",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL2657790W",
+  "cover_id": 15121667
+ },
+ {
+  "title": "Miller & Levine Biology",
+  "author": "Kenneth R. Miller, Joseph S. Levine, Prentice-Hall, inc.",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL277185W",
+  "cover_id": 15100912
+ },
+ {
+  "title": "Human biology",
+  "author": "Sylvia S. Mader",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL2657845W",
+  "cover_id": 9120456
+ },
+ {
+  "title": "Molecular biology of the cell",
+  "author": "Bruce Alberts, Alexander Johnson, Julian Lewis",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL7938488W",
+  "cover_id": 11728693
+ },
+ {
+  "title": "Biology",
+  "author": "Sylvia S. Mader",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL2657847W",
+  "cover_id": 9860640
+ },
+ {
+  "title": "Microbiology",
+  "author": "Gerard J. Tortora, Berdell R. Funke, Christine L. Case",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1827302W",
+  "cover_id": 15201392
+ },
+ {
+  "title": "The concepts of physics",
+  "author": "Harish Chandra Verma",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL19836917W",
+  "cover_id": 15095673
+ },
+ {
+  "title": "Seven Brief Lessons on Physics",
+  "author": "Carlo Rovelli",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL17319394W",
+  "cover_id": 7885055
+ },
+ {
+  "title": "Relativity, the special and the general theory",
+  "author": "Albert Einstein",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1214190W",
+  "cover_id": 5889345
+ },
+ {
+  "title": "Physics",
+  "author": "Douglas C. Giancoli",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL85336W",
+  "cover_id": 6550925
+ },
+ {
+  "title": "Fundamentals of physics",
+  "author": "David Halliday, Robert Resnick, Jearl Walker",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL2538490W",
+  "cover_id": 15217405
+ },
+ {
+  "title": "Physical chemistry",
+  "author": "Robert A. Alberty, Robert J. Sibley, Farrington Daniels",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL3239744W",
+  "cover_id": 12900342
+ },
+ {
+  "title": "College physics",
+  "author": "Randall Dewey Knight, Randall D. Knight, Brian Jones",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL12176120W",
+  "cover_id": 5375397
+ },
+ {
+  "title": "Physics for Scientist and Engineers",
+  "author": "Paul A. Tipler, Gene Mosca",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1984422W",
+  "cover_id": 8276331
+ },
+ {
+  "title": "Conceptual physics",
+  "author": "Paul G. Hewitt",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1930743W",
+  "cover_id": 7061706
+ },
+ {
+  "title": "Understanding Physics, Volume II",
+  "author": "Isaac Asimov",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL46355W",
+  "cover_id": 13551795
+ },
+ {
+  "title": "Chemistry",
+  "author": "Theodore L. Brown, H. Eugene Lemay, Bruce E. Bursten",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL15130687W",
+  "cover_id": 15219812
+ },
+ {
+  "title": "Introductory chemistry",
+  "author": "Steven S. Zumdahl",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL529850W",
+  "cover_id": 14614486
+ },
+ {
+  "title": "General Chemistry",
+  "author": "James E. Brady",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL477706W",
+  "cover_id": 14849694
+ },
+ {
+  "title": "Foundations of college chemistry",
+  "author": "Morris Hein, Susan Arena, Susan Arena Morris Hein",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1993999W",
+  "cover_id": 11634209
+ },
+ {
+  "title": "Chemistry",
+  "author": "Nivaldo J. Tro",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL2739810W",
+  "cover_id": 15171839
+ },
+ {
+  "title": "Faith, Keyes, and Clark's Industrial chemicals",
+  "author": "William Lawrence Faith",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL18289083W",
+  "cover_id": 4483483
+ },
+ {
+  "title": "Organic Chemistry",
+  "author": "Ralph J. Fessenden, Joan S. Fessenden",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL2736301W",
+  "cover_id": 8577310
+ },
+ {
+  "title": "Organic chemistry",
+  "author": "Jonathan Clayden",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL16667558W",
+  "cover_id": 1134970
+ },
+ {
+  "title": "Physical chemistry",
+  "author": "Peter W. Atkins, Julio De Paula",
+  "subject": "General Science",
+  "ol_work_key": "/works/OL1907523W",
+  "cover_id": 15162454
+ },
+ {
+  "title": "The Tightwad gazette",
+  "author": "Amy Dacyczyn",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL1961788W",
+  "cover_id": 3999613
+ },
+ {
+  "title": "Sidetracked Home Executives",
+  "author": "Young, Pam, Pam Young, Peggy Jones",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL3738285W",
+  "cover_id": 6985012
+ },
+ {
+  "title": "Martha Stewart's Homekeeping Handbook",
+  "author": "Martha Stewart",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL696130W",
+  "cover_id": 322320
+ },
+ {
+  "title": "The art of homemaking",
+  "author": "Daryl V. Hoole",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL124025W",
+  "cover_id": 6379764
+ },
+ {
+  "title": "The I Hate to Housekeep Book",
+  "author": "Peg Bracken",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL3375063W",
+  "cover_id": 6996757
+ },
+ {
+  "title": "America's housekeeping book",
+  "author": "New York Herald Tribune. Home Institute., Tribune",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL7468161W",
+  "cover_id": 15174697
+ },
+ {
+  "title": "The GOOD HOUSEKEEPING Housekeeping Book",
+  "author": "Good Housekeeping Institute (New York, N.Y.)",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL15141001W",
+  "cover_id": 6506011
+ },
+ {
+  "title": "Household discoveries",
+  "author": "Sidney Levi Morse",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL15742271W",
+  "cover_id": 6763439
+ },
+ {
+  "title": "Survival for busy women",
+  "author": "Emilie Barnes",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL16066W",
+  "cover_id": 802499
+ },
+ {
+  "title": "Organizing From the Inside Out",
+  "author": "Julie Morgenstern",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL275854W",
+  "cover_id": 9455404
+ },
+ {
+  "title": "Frugal living for dummies",
+  "author": "Deborah Taylor-Hough",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL2025757W",
+  "cover_id": 521881
+ },
+ {
+  "title": "Junior homemaking",
+  "author": "Evelyn G. Jones",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL181038W",
+  "cover_id": 8705691
+ },
+ {
+  "title": "Beautiful homemaking",
+  "author": "Charlene Gardner Johnson",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL7353273W",
+  "cover_id": 6997244
+ },
+ {
+  "title": "Living on the earth",
+  "author": "Alicia Bay Laurel",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL70789W",
+  "cover_id": 228897
+ },
+ {
+  "title": "Through the kitchen window",
+  "author": "Susan Hill, Angela Barrett",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL937081W",
+  "cover_id": 7154508
+ },
+ {
+  "title": "Emilie's creative home organizer",
+  "author": "Emilie Barnes",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL15105851W",
+  "cover_id": 802563
+ },
+ {
+  "title": "Forgotten household crafts",
+  "author": "Seymour, John",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL2606416W",
+  "cover_id": 9777165
+ },
+ {
+  "title": "Creative homemaking for happy living",
+  "author": "Church of Jesus Christ of Latter-day Saints",
+  "subject": "Technology and Livelihood Education",
+  "ol_work_key": "/works/OL16025580W",
+  "cover_id": 6913874
+ },
+ {
+  "title": "Herschel Walker's Basic training",
+  "author": "Herschel Walker",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL4771255W",
+  "cover_id": 15203511
+ },
+ {
+  "title": "Adapted physical activity, recreation, and sport",
+  "author": "Claudine Sherrill",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL3375144W",
+  "cover_id": 446083
+ },
+ {
+  "title": "Dynamic physical education for elementary school children",
+  "author": "Robert P. Pangrazi, Victor Paul Dauer, Victor P. Dauer",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL3259629W",
+  "cover_id": 9716693
+ },
+ {
+  "title": "Theory and methodology of training",
+  "author": "Tudor O. Bompa",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL1850741W",
+  "cover_id": 3949028
+ },
+ {
+  "title": "A History And Philosophy of Sport and Physical Education",
+  "author": "Robert A. Mechikoff, Steven G Estes",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL2757163W",
+  "cover_id": 1086219
+ },
+ {
+  "title": "Secrets of Soviet sports fitness and training",
+  "author": "Michael Yessis",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL1923740W",
+  "cover_id": 7134303
+ },
+ {
+  "title": "NSCA's guide to program design",
+  "author": "National Strength & Conditioning Association (U.S.)",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL16126722W",
+  "cover_id": 12625081
+ },
+ {
+  "title": "The Champion's Mind",
+  "author": "James A. Afremow, Jim Afremow",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL19975980W",
+  "cover_id": 15112429
+ },
+ {
+  "title": "Motor Learning And Control",
+  "author": "Richard A. Magill",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL2665924W",
+  "cover_id": 14624167
+ },
+ {
+  "title": "Introduction to Physical Education, Exercise Science, and Sport Studies",
+  "author": "Angela Lumpkin",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL1958329W",
+  "cover_id": 12653496
+ },
+ {
+  "title": "Callanetics",
+  "author": "Callan Pinckney, Sallie Batson",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL16061018W",
+  "cover_id": 12581947
+ },
+ {
+  "title": "Applied anatomy and kinesiology",
+  "author": "Wilbur Pardon Bowen",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL206035W",
+  "cover_id": 5595170
+ },
+ {
+  "title": "Solitary Fitness",
+  "author": "Charlie Bronson",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL9029323W",
+  "cover_id": 6254635
+ },
+ {
+  "title": "Teaching physical education for learning",
+  "author": "Judith Rink, Judith E. Rink",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL2680380W",
+  "cover_id": 10575314
+ },
+ {
+  "title": "The principles of physical education",
+  "author": "Jesse Feiring Williams",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL1592824W",
+  "cover_id": 7138524
+ },
+ {
+  "title": "Periodization",
+  "author": "Tudor O. Bompa",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL1850737W",
+  "cover_id": 676861
+ },
+ {
+  "title": "Introduction To Kinesiology",
+  "author": "Shirl J. Hoffman",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL8409161W",
+  "cover_id": 1364202
+ },
+ {
+  "title": "Foundations of physical education, exercise science, and sport",
+  "author": "Deborah A. Wuest",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL1954873W",
+  "cover_id": 10965114
+ },
+ {
+  "title": "Contemporary Sport Management",
+  "author": "Paul M. Pedersen, Lucie Thibault",
+  "subject": "Physical Education and Sports",
+  "ol_work_key": "/works/OL21191011W",
+  "cover_id": 13528029
+ },
+ {
+  "title": "Surrounded by Idiots",
+  "author": "Thomas Erikson",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL20806514W",
+  "cover_id": 10142008
+ },
+ {
+  "title": "How to Talk to Anyone",
+  "author": "Leil Lowndes",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL1874705W",
+  "cover_id": 15090733
+ },
+ {
+  "title": "Men are from Mars, women are from Venus book of days",
+  "author": "John Gray",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL263458W",
+  "cover_id": 22889
+ },
+ {
+  "title": "How to talk to anyone, anytime, anywhere",
+  "author": "Larry King",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL14933020W",
+  "cover_id": 323473
+ },
+ {
+  "title": "Looking out/looking in",
+  "author": "Ronald B. Adler, Ronald Adler, MARY O WIEMAN",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL72511W",
+  "cover_id": 7126821
+ },
+ {
+  "title": "Read People Like a Book",
+  "author": "Patrick King",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL25291486W",
+  "cover_id": 15248103
+ },
+ {
+  "title": "Nonviolent communication",
+  "author": "Marshall B. Rosenberg, Deepak Chopra, Magiarí Díaz Díaz",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL2018966W",
+  "cover_id": 940687
+ },
+ {
+  "title": "Crucial Conversations",
+  "author": "Kerry Patterson, Joseph Grenny, Ron McMillan",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL282391W",
+  "cover_id": 6936533
+ },
+ {
+  "title": "Convince them in 90 seconds or less",
+  "author": "Nicholas Boothman",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL15910345W",
+  "cover_id": 11610231
+ },
+ {
+  "title": "The Art of Witty Banter",
+  "author": "Patrick King",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL24856405W",
+  "cover_id": 14601848
+ },
+ {
+  "title": "Hold Me Tight",
+  "author": "Sue Johnson",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL7909038W",
+  "cover_id": 15119719
+ },
+ {
+  "title": "Effective business communications",
+  "author": "Herta A. Murphy",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL15830350W",
+  "cover_id": 9462825
+ },
+ {
+  "title": "Improve Your Communication Skills",
+  "author": "Alan Barker",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL15184542W",
+  "cover_id": 12586284
+ },
+ {
+  "title": "How to read a person like a book",
+  "author": "Gerard I. Nierenberg, Henry H. Calero",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL3234785W",
+  "cover_id": 10365957
+ },
+ {
+  "title": "Communicating at work",
+  "author": "Ronald B. Adler, Adler; Elmhorst, Jeanne Marquardt Elmhorst",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL72508W",
+  "cover_id": 12467646
+ },
+ {
+  "title": "Word Power Made Easy",
+  "author": "Norman Lewis",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL1578299W",
+  "cover_id": 15258299
+ },
+ {
+  "title": "How to Talk So People Will Listen",
+  "author": "Steve Brown",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL2034382W",
+  "cover_id": 9157620
+ },
+ {
+  "title": "Talk Like TED",
+  "author": "Carmine Gallo",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL17076301W",
+  "cover_id": 9136562
+ },
+ {
+  "title": "Secrets of Closing the Sale",
+  "author": "Zig Ziglar, Kevin Harrington",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL1923962W",
+  "cover_id": 15104672
+ },
+ {
+  "title": "Storytelling with Data",
+  "author": "Cole Nussbaumer Knaflic",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL17659741W",
+  "cover_id": 7932707
+ },
+ {
+  "title": "Interplay",
+  "author": "Ronald B. Adler",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL15287239W",
+  "cover_id": 127718
+ },
+ {
+  "title": "Never Split the Difference",
+  "author": "Chris Voss, Tahl Raz",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL18819818W",
+  "cover_id": 15234586
+ },
+ {
+  "title": "The charisma myth",
+  "author": "Olivia Fox Cabane, Olivia Cabane, Lisa Cordileone",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL16240171W",
+  "cover_id": 15225224
+ },
+ {
+  "title": "The art of persuasion",
+  "author": "Bob Burg",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL22367098W",
+  "cover_id": 15254692
+ },
+ {
+  "title": "Digital literacy",
+  "author": "Paul Gilster",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL2627594W",
+  "cover_id": 301485
+ },
+ {
+  "title": "Communication",
+  "author": "William J. Seiler, Melissa L. Beall",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL15859698W",
+  "cover_id": 2335029
+ },
+ {
+  "title": "Human communication",
+  "author": "Stewart L. Tubbs",
+  "subject": "Communication",
+  "ol_work_key": "/works/OL137703W",
+  "cover_id": 15207705
+ },
+ {
+  "title": "Marine biology",
+  "author": "Peter Castro, Michael E. Huber, Mike Huber",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL3005717W",
+  "cover_id": 12468119
+ },
+ {
+  "title": "Under the Sea Wind",
+  "author": "Rachel Carson, C. M. Hebert",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL1884868W",
+  "cover_id": 15085075
+ },
+ {
+  "title": "Oceanography and Marine Biology, An Annual Review, Volume 41 (Oceanography and Marine Biology)",
+  "author": "R. N. Gibson, R. J. A. Atkinson",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL16969992W",
+  "cover_id": 4624446
+ },
+ {
+  "title": "Marine biology",
+  "author": "James Willard Nybakken, Mark D. Bertness",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL3005989W",
+  "cover_id": 581964
+ },
+ {
+  "title": "An introduction to the biology of marine life",
+  "author": "James L. Sumich, Sneed Collard",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL2756163W",
+  "cover_id": 12455704
+ },
+ {
+  "title": "The Ocean World",
+  "author": "Jacques Yves Cousteau",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL2825103W",
+  "cover_id": 597580
+ },
+ {
+  "title": "Introduction to marine biology",
+  "author": "George Karleskint",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL2762929W",
+  "cover_id": 15215848
+ },
+ {
+  "title": "Introduction to marine biology",
+  "author": "Bayard Harlow McConnaughey, Robert Zottoli",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL1286673W",
+  "cover_id": 4418190
+ },
+ {
+  "title": "Marine biology",
+  "author": "John Reseck",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL4793350W",
+  "cover_id": 4751085
+ },
+ {
+  "title": "Advances in Marine Biology, Volume 31 (Advances in Marine Biology)",
+  "author": "John H. S. Blaxter, Alan J. Southward",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL21079870W",
+  "cover_id": 1094865
+ },
+ {
+  "title": "Marine Biology",
+  "author": "Jeffrey S. Levinton",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL3511768W",
+  "cover_id": 9041959
+ },
+ {
+  "title": "Basic marine biology",
+  "author": "A. A. Fincham",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL5604881W",
+  "cover_id": 12780013
+ },
+ {
+  "title": "Advances in marine biology",
+  "author": "Frederick S. Russell",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL26461233W",
+  "cover_id": 13141377
+ },
+ {
+  "title": "Book of Eels",
+  "author": "Patrik Svensson, Alex Wyndham",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL20785278W",
+  "cover_id": 10072252
+ },
+ {
+  "title": "Marine plankton",
+  "author": "G. E. Newell",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL167842W",
+  "cover_id": 9919675
+ },
+ {
+  "title": "Blue Machine",
+  "author": "Helen Czerski",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL28806575W",
+  "cover_id": 14805303
+ },
+ {
+  "title": "Marine biology",
+  "author": "Philip V. Mladenov",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL19982457W",
+  "cover_id": 12991372
+ },
+ {
+  "title": "Under the Sea (Beginners)",
+  "author": "Fiona Patchett",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL8213007W",
+  "cover_id": 560387
+ },
+ {
+  "title": "Marine biology",
+  "author": "Harold V. Thurman, Thurman",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL1995537W",
+  "cover_id": 9467829
+ },
+ {
+  "title": "Marine pollution",
+  "author": "R. B. Clark",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL1651521W",
+  "cover_id": 1134853
+ },
+ {
+  "title": "The Edge of the Sea",
+  "author": "Rachel Carson, Robert W. Hines",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL1884865W",
+  "cover_id": 10997004
+ },
+ {
+  "title": "The Silent World",
+  "author": "Jacques Yves Cousteau, Frédéric Dumas",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL2825124W",
+  "cover_id": 14893581
+ },
+ {
+  "title": "The Living Sea by Jacques-Yves Cousteau & James Dugan (Ed)",
+  "author": "Jacques Yves Cousteau",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL731569W",
+  "cover_id": 15007608
+ },
+ {
+  "title": "Marine botany",
+  "author": "Clinton J. Dawes",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL2647856W",
+  "cover_id": 8445736
+ },
+ {
+  "title": "The sea",
+  "author": "Engel, Leonard",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL6341292W",
+  "cover_id": 6915909
+ },
+ {
+  "title": "Exploring the deep, dark sea",
+  "author": "Gail Gibbons",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL51725W",
+  "cover_id": 188850
+ },
+ {
+  "title": "The ocean world of Jacques Cousteau",
+  "author": "Jacques Yves Cousteau",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL15663087W",
+  "cover_id": 6683473
+ },
+ {
+  "title": "Introduction to Marine Biology",
+  "author": "Richard Turner",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL17490563W",
+  "cover_id": 7682925
+ },
+ {
+  "title": "The oceans",
+  "author": "Martyn Bramwell",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL103918W",
+  "cover_id": 6755320
+ },
+ {
+  "title": "Ocean",
+  "author": "DK Publishing, Miranda MacQuitty",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL7960342W",
+  "cover_id": 15096019
+ },
+ {
+  "title": "The seas",
+  "author": "Frederick S. Russell",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL7020723W",
+  "cover_id": 5926637
+ },
+ {
+  "title": "Deep: Freediving, Renegade Science, and What the Ocean Tells Us about Ourselves",
+  "author": "James Nestor",
+  "subject": "Marine Biology and Fisheries",
+  "ol_work_key": "/works/OL19355070W",
+  "cover_id": 8469127
+ },
+ {
+  "title": "Advances in agronomy",
+  "author": "Donald L. Sparks",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL16931573W",
+  "cover_id": 10005619
+ },
+ {
+  "title": "Principles of agronomy",
+  "author": "Lorentz C. Pearson",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL3511666W",
+  "cover_id": 15000764
+ },
+ {
+  "title": "Neal Kinsey's Hands-On Agronomy",
+  "author": "Neal Kinsey",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL8660162W",
+  "cover_id": 2684817
+ },
+ {
+  "title": "Introduction to agronomy",
+  "author": "Craig C. Sheaffer",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL16474495W",
+  "cover_id": 14846202
+ },
+ {
+  "title": "Farmers of Forty Centuries",
+  "author": "F. H. King",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL6037378W",
+  "cover_id": 12778249
+ },
+ {
+  "title": "Agroecology",
+  "author": "Stephen R. Gliessman",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL18246534W",
+  "cover_id": 14321954
+ },
+ {
+  "title": "Principles of plant genetics and breeding",
+  "author": "George Acquaah",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL1879389W",
+  "cover_id": 15177392
+ },
+ {
+  "title": "Principles and practice of soil science",
+  "author": "White, R. E., R. E. White, R. E. Introduction to the Principles and Practice of Soil Scie White",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL3152483W",
+  "cover_id": 656014
+ },
+ {
+  "title": "The maple sugar book",
+  "author": "Helen Nearing, Nearing, Scott",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL4121490W",
+  "cover_id": 12186047
+ },
+ {
+  "title": "The soul of soil",
+  "author": "Grace Gershuny, Joseph Smillie",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL13715W",
+  "cover_id": 3696057
+ },
+ {
+  "title": "Eco-Farm",
+  "author": "Charles Walters, C. J. Fenzau",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL3374476W",
+  "cover_id": 1665240
+ },
+ {
+  "title": "Principles of seed science and technology",
+  "author": "L. O. Copeland, Lawrence O. Copeland, Miller F. McDonald",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL3505162W",
+  "cover_id": 12956293
+ },
+ {
+  "title": "The hidden life of trees",
+  "author": "Peter Wohlleben",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL17711762W",
+  "cover_id": 12725021
+ },
+ {
+  "title": "The unquiet woods",
+  "author": "Ramachandra Guha",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL1723798W",
+  "cover_id": 7057243
+ },
+ {
+  "title": "Forest resource economics and finance",
+  "author": "W. David Klemperer",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL2909283W",
+  "cover_id": 5373433
+ },
+ {
+  "title": "Deforestation",
+  "author": "Richard Spilsbury",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL11709910W",
+  "cover_id": 10378270
+ },
+ {
+  "title": "Silviculture",
+  "author": "Ralph D. Nyland",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL3367873W",
+  "cover_id": 1933308
+ },
+ {
+  "title": "Forest mensuration",
+  "author": "Bertram Husch, Thomas W. Beers, John A. Kershaw",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL2418193W",
+  "cover_id": 9260452
+ },
+ {
+  "title": "Nature of Oaks",
+  "author": "Douglas Tallamy",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL22011707W",
+  "cover_id": 10960726
+ },
+ {
+  "title": "A million wild acres",
+  "author": "Eric C. Rolls",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL765532W",
+  "cover_id": 4961848
+ },
+ {
+  "title": "Silviculture in the tropics",
+  "author": "Hans Lamprecht",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL11202270W",
+  "cover_id": 13340408
+ },
+ {
+  "title": "Mangrove forests of the Malay Peninsula",
+  "author": "James Gilbert Watson",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL10815370W",
+  "cover_id": 6652081
+ },
+ {
+  "title": "Landscape and memory",
+  "author": "Simon Schama",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL14865994W",
+  "cover_id": 417271
+ },
+ {
+  "title": "The hidden forest",
+  "author": "Jon R. Luoma",
+  "subject": "Agriculture and Forestry",
+  "ol_work_key": "/works/OL1986247W",
+  "cover_id": 579156
+ },
+ {
+  "title": "Outlines of Dairy Technology",
+  "author": "Sukumar De",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL9330438W",
+  "cover_id": 15052800
+ },
+ {
+  "title": "Skuse's Complete Confectioner",
+  "author": "E. Skuse",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL7521525W",
+  "cover_id": 4664208
+ },
+ {
+  "title": "Food science",
+  "author": "Norman N. Potter",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL2915925W",
+  "cover_id": 14963063
+ },
+ {
+  "title": "Introduction to food engineering",
+  "author": "R. Paul Singh",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL3285306W",
+  "cover_id": 10029888
+ },
+ {
+  "title": "Consider the fork",
+  "author": "Bee Wilson",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL16671669W",
+  "cover_id": 7272510
+ },
+ {
+  "title": "Cooking for Geeks: Real Science, Great Hacks, and Good Food",
+  "author": "Jeff Potter",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL15197192W",
+  "cover_id": 6458730
+ },
+ {
+  "title": "Principles of fermentation technology",
+  "author": "Peter F. Stanbury",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL3507385W",
+  "cover_id": 4231692
+ },
+ {
+  "title": "Dryden's Outlines of Chemical Technology for the 21st Century",
+  "author": "M.Gopala Rao",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL10247444W",
+  "cover_id": 10158803
+ },
+ {
+  "title": "Textbook of food science and technology",
+  "author": "Vijaya Khader",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL17916855W",
+  "cover_id": 15095374
+ },
+ {
+  "title": "Encyclopedia of Human Nutrition",
+  "author": "M. J. Sadler, J. J. Strain, Benjamin Caballero",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL15985753W",
+  "cover_id": 13306506
+ },
+ {
+  "title": "The art of fermentation",
+  "author": "Sandor Ellix Katz, Alejandro Pareja Rodríguez",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL16461965W",
+  "cover_id": 9303498
+ },
+ {
+  "title": "Food microbiology",
+  "author": "Michael P. Doyle, Larry R. Beuchat, Thomas J. Montville",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL20610588W",
+  "cover_id": 13139447
+ },
+ {
+  "title": "Principles of food chemistry",
+  "author": "John M. DeMan",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL1931667W",
+  "cover_id": 12457771
+ },
+ {
+  "title": "Encyclopedia of Dairy Sciences",
+  "author": "John W. Fuquay, Patrick F. Fox, Paul L. H. McSweeney",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL16983952W",
+  "cover_id": 12444411
+ },
+ {
+  "title": "Sensory evaluation practices",
+  "author": "Herbert Stone, Joel Sidel",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL4286739W",
+  "cover_id": 8210608
+ },
+ {
+  "title": "The chocolate tree",
+  "author": "Allen M. Young",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL3239867W",
+  "cover_id": 791707
+ },
+ {
+  "title": "Essentials of food science",
+  "author": "Vickie Vaclavik, Vickie A. Vaclavik, Elizabeth W. Christian",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL2665813W",
+  "cover_id": 12742910
+ },
+ {
+  "title": "Sensory evaluation techniques",
+  "author": "Morten Meilgaard, Morten C. Meilgaard, Gail Vance Civille",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL4459896W",
+  "cover_id": 9830507
+ },
+ {
+  "title": "Functional Foods and Nutraceuticals",
+  "author": "Rotimi E. Aluko",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL19851644W",
+  "cover_id": 8651901
+ },
+ {
+  "title": "Principles and Applications of Modified Atmosphere Packaging of Foods",
+  "author": "Barbara A. Blakistone",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL9238418W",
+  "cover_id": 1579328
+ },
+ {
+  "title": "Fish nutrition in aquaculture",
+  "author": "Sena S. De Silva, S.S. De Silva, T.A. Anderson",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL8612428W",
+  "cover_id": 1201227
+ },
+ {
+  "title": "Innovative food processing technologies",
+  "author": "Kai Knoerzer",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL15999077W",
+  "cover_id": 8663008
+ },
+ {
+  "title": "Compassionate Carnivore",
+  "author": "Catherine Friend",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL3907143W",
+  "cover_id": 2976842
+ },
+ {
+  "title": "Miso Production",
+  "author": "Shurtleff, William, William Shurtleff, Akiko Aoyagi",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL106592W",
+  "cover_id": 1675987
+ },
+ {
+  "title": "Tamime and Robinson's yoghurt",
+  "author": "A. Y. Tamime",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL19905627W",
+  "cover_id": 8725615
+ },
+ {
+  "title": "Sugar Confectionery and Chocolate Manufacture",
+  "author": "R. Lees",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL19904884W",
+  "cover_id": 8724379
+ },
+ {
+  "title": "Compendium of food additive specifications",
+  "author": "Joint FAO/WHO Expert Committee on Food Additives., Fao, World Health Organization (WHO)",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL749345W",
+  "cover_id": 9443497
+ },
+ {
+  "title": "Wine Microbiology",
+  "author": "K. C. Fugelsang, Kenneth C. Fugelsang, Charles G. Edwards",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL3252879W",
+  "cover_id": 1191756
+ },
+ {
+  "title": "Fennema's Food Chemistry, Fifth Edition",
+  "author": "Srinivasan Damodaran, Kirk L. Parkin",
+  "subject": "Food Technology",
+  "ol_work_key": "/works/OL21319678W",
+  "cover_id": 13204119
+ },
+ {
+  "title": "Implementing public policy",
+  "author": "George C. Edwards III",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL14991646W",
+  "cover_id": 15149007
+ },
+ {
+  "title": "Public administration",
+  "author": "Robert B. Denhardt, Janet V. Denhardt, Joseph W. Grubbs",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL2024280W",
+  "cover_id": 4027369
+ },
+ {
+  "title": "Philippine public fiscal administration",
+  "author": "Leonor Magtolis- Briones",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL950839W",
+  "cover_id": 6943603
+ },
+ {
+  "title": "Public administration and public affairs",
+  "author": "Nicholas Henry",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL547814W",
+  "cover_id": 1115047
+ },
+ {
+  "title": "Public Administration",
+  "author": "Marc Holzer",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL15521244W",
+  "cover_id": 13561656
+ },
+ {
+  "title": "Managing the public sector",
+  "author": "Grover Starling",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL2919390W",
+  "cover_id": 10369378
+ },
+ {
+  "title": "Public Administration and Management in South Africa",
+  "author": "Christopher Thornhill, Isioma Ile, Gerda van Dijk",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL21082929W",
+  "cover_id": 13226495
+ },
+ {
+  "title": "An economic theory of democracy",
+  "author": "Anthony Downs",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL1851534W",
+  "cover_id": 9647252
+ },
+ {
+  "title": "Ideas and issues in public administration",
+  "author": "Dwight Waldo",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL5601165W",
+  "cover_id": 14985148
+ },
+ {
+  "title": "Public administration, a comparative perspective",
+  "author": "Ferrel Heady",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL526627W",
+  "cover_id": 6997618
+ },
+ {
+  "title": "Public administration",
+  "author": "Gerald E. Caiden",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL4455945W",
+  "cover_id": 13482232
+ },
+ {
+  "title": "Theories of Public Organization",
+  "author": "Robert B. Denhardt",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL2024279W",
+  "cover_id": 11728133
+ },
+ {
+  "title": "Bureaucracy",
+  "author": "Ludwig von Mises",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL782866W",
+  "cover_id": 8313412
+ },
+ {
+  "title": "Leadership in Public Organizations",
+  "author": "Montgomery Van Wart",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL21299709W",
+  "cover_id": 13196620
+ },
+ {
+  "title": "The Politics Of The Administrative Process",
+  "author": "Donald F. Kettl",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL16996704W",
+  "cover_id": 810664
+ },
+ {
+  "title": "Public Administration Research Methods",
+  "author": "Warren S. Eller, Brian J. Gerber, Scott E. Robinson",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL21301604W",
+  "cover_id": 13201622
+ },
+ {
+  "title": "Public administration",
+  "author": "David H. Rosenbloom, Deborah D. Goldman",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL3289791W",
+  "cover_id": 9972304
+ },
+ {
+  "title": "Indian public administration",
+  "author": "Ramesh Kumar Arora",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL2599890W",
+  "cover_id": 3842306
+ },
+ {
+  "title": "Principles and Practices of Public Administration (Public Administration and Public Policy)",
+  "author": "Jack Rabin, Robert Munzenrider, Sherrie Bartell",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL25079468W",
+  "cover_id": 1563426
+ },
+ {
+  "title": "Classics of public administration",
+  "author": "Jay M. Shafritz, Albert C. Hyde, Sandra J. Parkes",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL18267466W",
+  "cover_id": 114896
+ },
+ {
+  "title": "Public Administration in Theory and Practice",
+  "author": "Raymond W. Cox III, Susan Buck, Betty Morgan",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL21653318W",
+  "cover_id": 12442105
+ },
+ {
+  "title": "Public administration",
+  "author": "Marshall Edward Dimock",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL355052W",
+  "cover_id": 15046363
+ },
+ {
+  "title": "Understanding and Managing Public Organizations",
+  "author": "Hal G. Rainey",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL21429134W",
+  "cover_id": 13658118
+ },
+ {
+  "title": "Administrative reform",
+  "author": "Gerald E. Caiden",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL4455947W",
+  "cover_id": 11585204
+ },
+ {
+  "title": "Research Methods for Public Administration (4th Edition)",
+  "author": "Elizabethann O'Sullivan, Gary R. Rassel, Maureen Berner",
+  "subject": "Public Administration",
+  "ol_work_key": "/works/OL21375681W",
+  "cover_id": 192062
+ },
+ {
+  "title": "Criminology",
+  "author": "Sandra Walklate",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL534358W",
+  "cover_id": 12661685
+ },
+ {
+  "title": "Crime and criminology",
+  "author": "R. D. White, Rob White, Fiona Haines",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL2098161W",
+  "cover_id": 6744777
+ },
+ {
+  "title": "Introduction to Criminology",
+  "author": "Frank E. Hagan",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL15452507W",
+  "cover_id": 13504818
+ },
+ {
+  "title": "Criminological Theories",
+  "author": "Ronald L. Akers, Christine Sharon Sellers",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL158890W",
+  "cover_id": 13129435
+ },
+ {
+  "title": "Hell's Angels",
+  "author": "Hunter S. Thompson",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL158104W",
+  "cover_id": 12184053
+ },
+ {
+  "title": "Criminology",
+  "author": "Frank Schmalleger",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL15500505W",
+  "cover_id": 12708188
+ },
+ {
+  "title": "Criminology",
+  "author": "Freda Adler, Gerhard Otto Walter Mueller, William S. Laufer",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL66637W",
+  "cover_id": 64116
+ },
+ {
+  "title": "Criminological theory",
+  "author": "Stephen G. Tibbetts",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL18647353W",
+  "cover_id": 12633545
+ },
+ {
+  "title": "Criminology",
+  "author": "Eamonn Carrabine",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL16955068W",
+  "cover_id": 8633980
+ },
+ {
+  "title": "Introduction to Criminology",
+  "author": "Pamela J. Schram, Stephen G. Tibbetts",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL20220612W",
+  "cover_id": 8872959
+ },
+ {
+  "title": "Criminology",
+  "author": "Larry J. Siegel",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL2692628W",
+  "cover_id": 8348864
+ },
+ {
+  "title": "Victimology",
+  "author": "Leah E. Daigle",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL16191267W",
+  "cover_id": 14530174
+ },
+ {
+  "title": "Celebrated crimes",
+  "author": "Alexandre Dumas",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL36815W",
+  "cover_id": 14554160
+ },
+ {
+  "title": "Criminological theory",
+  "author": "Francis T. Cullen, Robert Agnew",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL17783851W",
+  "cover_id": 1677886
+ },
+ {
+  "title": "Criminology",
+  "author": "John E. Conklin",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL2620325W",
+  "cover_id": 1144626
+ },
+ {
+  "title": "New perspectives in criminology",
+  "author": "John E. Conklin",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL17900258W",
+  "cover_id": 8215595
+ },
+ {
+  "title": "Criminology",
+  "author": "Leonard Glick, J. Mitchell Miller",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL3477224W",
+  "cover_id": 1146016
+ },
+ {
+  "title": "Criminology",
+  "author": "Tim Newburn",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL19752983W",
+  "cover_id": 9283983
+ },
+ {
+  "title": "Cybercrime and Digital Forensics",
+  "author": "Thomas J. Holt, Adam M. Bossler, Kathryn C. Seigfried-Spellar",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL21289505W",
+  "cover_id": 13162788
+ },
+ {
+  "title": "The criminal personality",
+  "author": "Samuel Yochelson, Stanton E. Samenow",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL154725W",
+  "cover_id": 4723388
+ },
+ {
+  "title": "Theoretical criminology",
+  "author": "George B. Vold, Thomas J. Bernard",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL3335561W",
+  "cover_id": 12181084
+ },
+ {
+  "title": "Criminology",
+  "author": "Stephen E. Brown, Finn-Aage Esbensen, Gilbert Geis",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL15157375W",
+  "cover_id": 13784962
+ },
+ {
+  "title": "Criminology today",
+  "author": "Frank Schmalleger",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL498924W",
+  "cover_id": 7130277
+ },
+ {
+  "title": "Criminal",
+  "author": "Havelock Ellis",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL20751318W",
+  "cover_id": 13450737
+ },
+ {
+  "title": "Behave",
+  "author": "Robert M. Sapolsky",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL17835813W",
+  "cover_id": 15240830
+ },
+ {
+  "title": "A general theory of crime",
+  "author": "Michael R. Gottfredson",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL4786604W",
+  "cover_id": 4089094
+ },
+ {
+  "title": "True crime",
+  "author": "Martin Fido",
+  "subject": "Criminology",
+  "ol_work_key": "/works/OL17734390W",
+  "cover_id": 11931101
+ },
+ {
+  "title": "Guide to Disaster Recovery",
+  "author": "Michael Erbschloe, John Vacca",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL20994166W",
+  "cover_id": 4640743
+ },
+ {
+  "title": "Prepper's long-term survival guide",
+  "author": "Jim Cobb",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL19979139W",
+  "cover_id": 12674879
+ },
+ {
+  "title": "Last-minute survival secrets",
+  "author": "Joey Green",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL17948085W",
+  "cover_id": 8273174
+ },
+ {
+  "title": "Prepper's Complete Book of Disaster Readiness",
+  "author": "Jim Cobb",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL21506102W",
+  "cover_id": 12176410
+ },
+ {
+  "title": "Principles of emergency management and emergency operations centers (EOC)",
+  "author": "Michael J. Fagel",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL16996915W",
+  "cover_id": 9642819
+ },
+ {
+  "title": "Humanitarian Logistics",
+  "author": "Peter Tatham, Martin Christopher",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL20192022W",
+  "cover_id": 14733720
+ },
+ {
+  "title": "Emergency Management",
+  "author": "Claire B. Rubin",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL19610274W",
+  "cover_id": 13699841
+ },
+ {
+  "title": "Tornado",
+  "author": "Ben Hubbard",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL26213136W",
+  "cover_id": 12211023
+ },
+ {
+  "title": "Natural Catastrophe Risk Management and Modelling",
+  "author": "Kirsten Mitchell-Wallace, Matthew Jones, John Hillier",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL20225807W",
+  "cover_id": 14735684
+ },
+ {
+  "title": "Just in Case",
+  "author": "Kathy Harrison",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL5851755W",
+  "cover_id": 2980963
+ },
+ {
+  "title": "When All Hell Breaks Loose",
+  "author": "Cody Lundin",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL5968549W",
+  "cover_id": 2816867
+ },
+ {
+  "title": "Disaster management",
+  "author": "W. Nick Carter",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL3890445W",
+  "cover_id": 13491486
+ },
+ {
+  "title": "Tsunami",
+  "author": "Ian Graham",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL20872190W",
+  "cover_id": 10192467
+ },
+ {
+  "title": "The prepper's pocket guide",
+  "author": "Bernie Carr",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL17780912W",
+  "cover_id": 9300659
+ },
+ {
+  "title": "The Ultimate Storm Survival Handbook",
+  "author": "Warren Faidley",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL3373052W",
+  "cover_id": 1729768
+ },
+ {
+  "title": "Emergency Management",
+  "author": "Lucien G. Canton",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL2947432W",
+  "cover_id": 1250346
+ },
+ {
+  "title": "The emergency survival manual",
+  "author": "Joseph Pred",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL26455815W",
+  "cover_id": 12493999
+ },
+ {
+  "title": "The complete idiot's guide to disaster preparedness",
+  "author": "Maurice A. Ramirez",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL15519751W",
+  "cover_id": 10336395
+ },
+ {
+  "title": "Disaster response and recovery",
+  "author": "David A. McEntire",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL8232873W",
+  "cover_id": 13061277
+ },
+ {
+  "title": "Tolley's Handbook of Disaster and Emergency Management, Second Edition",
+  "author": "Tony Moore",
+  "subject": "Disaster Management",
+  "ol_work_key": "/works/OL25099348W",
+  "cover_id": 1200246
+ },
+ {
+  "title": "The Millionaire Fastlane",
+  "author": "M. J. DeMarco",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL16981184W",
+  "cover_id": 7892521
+ },
+ {
+  "title": "Rich dad poor dad for teens",
+  "author": "Robert T. Kiyosaki, Sharon L. Lechter",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL2010893W",
+  "cover_id": 14844402
+ },
+ {
+  "title": "Doglapan",
+  "author": "Ashneer Grover",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL34306266W",
+  "cover_id": 14423689
+ },
+ {
+  "title": "Thinking Like An Entrepreneur",
+  "author": "Peter I. Hupalo",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL5965581W",
+  "cover_id": 732523
+ },
+ {
+  "title": "Start with Why: How Great Leaders Inspire Everyone to Take Action",
+  "author": "Simon Sinek",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL13806374W",
+  "cover_id": 15213359
+ },
+ {
+  "title": "Zero to One",
+  "author": "Peter A. Thiel, Blake Masters",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL17078706W",
+  "cover_id": 15288218
+ },
+ {
+  "title": "The Hard Thing About Hard Things",
+  "author": "Ben Horowitz",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL16818208W",
+  "cover_id": 15051998
+ },
+ {
+  "title": "Entrepreneurship",
+  "author": "Bruce R. Barringer, R. Duane Ireland, Bruce Barringer",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL7947084W",
+  "cover_id": 9453982
+ },
+ {
+  "title": "Unscripted",
+  "author": "M. J. DeMarco",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL22056168W",
+  "cover_id": 10418284
+ },
+ {
+  "title": "How to Get Rich",
+  "author": "Felix Dennis",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL5756579W",
+  "cover_id": 6418548
+ },
+ {
+  "title": "The $100 startup",
+  "author": "Chris Guillebeau",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL16499348W",
+  "cover_id": 7257005
+ },
+ {
+  "title": "More important than money",
+  "author": "Robert T. Kiyosaki, Garrett Sutton",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL19718689W",
+  "cover_id": 14370951
+ },
+ {
+  "title": "I Will Teach You to Be Rich",
+  "author": "Ramit Sethi",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL8982032W",
+  "cover_id": 13861477
+ },
+ {
+  "title": "Entrepreneurship",
+  "author": "Heidi M. Neck, Christopher P. Neck, Emma L. Murray",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL20209775W",
+  "cover_id": 8860461
+ },
+ {
+  "title": "Unfair Advantage",
+  "author": "Hasan Kubba, Ash Ali",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL20736827W",
+  "cover_id": 14845030
+ },
+ {
+  "title": "Venture deals",
+  "author": "Brad Feld",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL16134369W",
+  "cover_id": 14626874
+ },
+ {
+  "title": "Elon Musk: How the Billionaire CEO of SpaceX and Tesla is Shaping our Future",
+  "author": "Ashlee Vance",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL17184556W",
+  "cover_id": 8563835
+ },
+ {
+  "title": "Side hustle",
+  "author": "Chris Guillebeau",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL19724782W",
+  "cover_id": 15287911
+ },
+ {
+  "title": "Rich dad's Before you quit your job",
+  "author": "Robert T. Kiyosaki",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL16029735W",
+  "cover_id": 6875989
+ },
+ {
+  "title": "Anything You Want",
+  "author": "Derek Sivers",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL20045135W",
+  "cover_id": 15260637
+ },
+ {
+  "title": "The Business of the 21st Century",
+  "author": "Robert T. Kiyosaki",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL20022715W",
+  "cover_id": 14890054
+ },
+ {
+  "title": "Psychology of Entrepreneurship",
+  "author": "J. Robert Baum, Michael Frese, Robert A. Baron",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL21048627W",
+  "cover_id": 13220278
+ },
+ {
+  "title": "The Lean Startup",
+  "author": "Eric Ries",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL16086010W",
+  "cover_id": 15277299
+ },
+ {
+  "title": "Ecommerce evolved",
+  "author": "Tanner Larsson",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL19730499W",
+  "cover_id": 12432050
+ },
+ {
+  "title": "High performance habits",
+  "author": "Brendon Burchard",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL19728389W",
+  "cover_id": 12435391
+ },
+ {
+  "title": "Bad Blood",
+  "author": "John Carreyrou",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL17892614W",
+  "cover_id": 12735647
+ },
+ {
+  "title": "How Innovation Works",
+  "author": "Matt Ridley",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL20803418W",
+  "cover_id": 12379188
+ },
+ {
+  "title": "The art of the start 2.0",
+  "author": "Guy Kawasaki",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL20001839W",
+  "cover_id": 12209126
+ },
+ {
+  "title": "Entrepreneurship",
+  "author": "Marc J. Dollinger",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL1901664W",
+  "cover_id": 1115560
+ },
+ {
+  "title": "Traction",
+  "author": "Gino Wickman",
+  "subject": "Entrepreneurship and Business",
+  "ol_work_key": "/works/OL11937510W",
+  "cover_id": 10678412
+ },
+ {
+  "title": "Understanding Generalist Practice",
+  "author": "Karen Kay Kirst-Ashman, Jr., Grafton H. Hull",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL1856020W",
+  "cover_id": 2427731
+ },
+ {
+  "title": "Direct Social Work Practice",
+  "author": "Dean H. Hepworth, Ronald Rooney, Jo Ann Larsen",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL3294966W",
+  "cover_id": 10346944
+ },
+ {
+  "title": "MODERN SOCIAL WORK THEORY",
+  "author": "Malcolm Payne",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL13203210W",
+  "cover_id": 12622915
+ },
+ {
+  "title": "Ego psychology and social work practice",
+  "author": "Eda G. Goldstein",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL1892191W",
+  "cover_id": 4233213
+ },
+ {
+  "title": "Diversity, oppression, and change",
+  "author": "Flavio Francisco Marsiglia",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL11935184W",
+  "cover_id": 12889442
+ },
+ {
+  "title": "Skills of Helping Individuals, Families, Groups, and Communities",
+  "author": "Lawrence Shulman",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL2773399W",
+  "cover_id": 14518320
+ },
+ {
+  "title": "The social work skills workbook",
+  "author": "Barry Cournoyer",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL2906924W",
+  "cover_id": 3988555
+ },
+ {
+  "title": "The social work dictionary",
+  "author": "Robert L. Barker",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL80237W",
+  "cover_id": 9265839
+ },
+ {
+  "title": "Fundamentals of case management practice",
+  "author": "Nancy Summers",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL5966087W",
+  "cover_id": 15250306
+ },
+ {
+  "title": "Research Design",
+  "author": "John W. Creswell, J. David Creswell",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL2631702W",
+  "cover_id": 8083966
+ },
+ {
+  "title": "From Trauma to Healing",
+  "author": "Ann Goelitz, Abigail Stewart-Kahn",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL21250387W",
+  "cover_id": 13677554
+ },
+ {
+  "title": "Applied social research",
+  "author": "Duane R. Monette, Thomas J. Sullivan, Cornell R. DeJong",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL2772427W",
+  "cover_id": 19413
+ },
+ {
+  "title": "Essentials of Testing and Assessment",
+  "author": "Ed Neukrug, Edward S. Neukrug, R. Charles Fawcett",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL1862259W",
+  "cover_id": 15226186
+ },
+ {
+  "title": "Theory and practice of social case work",
+  "author": "Gordon Hamilton",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL1223574W",
+  "cover_id": 14896643
+ },
+ {
+  "title": "Heart of Counseling",
+  "author": "Jeff L. Cochran, Nancy H. Cochran",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL8345656W",
+  "cover_id": 13798346
+ },
+ {
+  "title": "Communication and Interpersonal Skills in Social Work",
+  "author": "Juliet Koprowska",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL9029190W",
+  "cover_id": 12647490
+ },
+ {
+  "title": "Social work administration",
+  "author": "Rex Austin Skidmore",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL1169387W",
+  "cover_id": 15250253
+ },
+ {
+  "title": "An introduction to family social work",
+  "author": "Donald Collins",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL15519799W",
+  "cover_id": 7230901
+ },
+ {
+  "title": "Mental Health in Social Work",
+  "author": "Jacqueline Corcoran",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL15325840W",
+  "cover_id": 2335284
+ },
+ {
+  "title": "Developing helping skills",
+  "author": "Valerie Nash Chang, Sheryn T. Scott, Carol L. Decker",
+  "subject": "Social Work",
+  "ol_work_key": "/works/OL2943691W",
+  "cover_id": 12140484
+ },
+ {
+  "title": "Marketing for hospitality and tourism",
+  "author": "Philip Kotler, John T. Bowen, James C. Makens",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL1807515W",
+  "cover_id": 10985024
+ },
+ {
+  "title": "Tourism",
+  "author": "Charles R. Goeldner, J. R. Brent Ritchie",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL4243358W",
+  "cover_id": 1247129
+ },
+ {
+  "title": "Tourism",
+  "author": "Robert Woodrow McIntosh, Robert W. McIntosh, Charles R. Goeldner",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL3495033W",
+  "cover_id": 8743452
+ },
+ {
+  "title": "Tourism planning",
+  "author": "Edward Inskeep",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL3127119W",
+  "cover_id": 4028375
+ },
+ {
+  "title": "Destination Marketing",
+  "author": "Steven Pike",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL21281286W",
+  "cover_id": 12908713
+ },
+ {
+  "title": "Tourism marketing",
+  "author": "Manjula Chaudhary",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL16144361W",
+  "cover_id": 11518182
+ },
+ {
+  "title": "Tourism management",
+  "author": "Chris Ryan, Stephen Page",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL16961327W",
+  "cover_id": 12715477
+ },
+ {
+  "title": "The business of tourism",
+  "author": "J. Christopher Holloway",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL8402353W",
+  "cover_id": 5377360
+ },
+ {
+  "title": "Tourism Management",
+  "author": "Stephen J. Page",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL19907450W",
+  "cover_id": 12638617
+ },
+ {
+  "title": "Tourism Operations and Management",
+  "author": "Sunetra Roday",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL15304425W",
+  "cover_id": 13060230
+ },
+ {
+  "title": "Sports Tourism",
+  "author": "Mike Weed",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL6035509W",
+  "cover_id": 14330100
+ },
+ {
+  "title": "Tourism planning",
+  "author": "Clare A. Gunn",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL3344617W",
+  "cover_id": 13176767
+ },
+ {
+  "title": "Domestic tourism",
+  "author": "Carlos M. Libosada",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL2330473W",
+  "cover_id": 4242451
+ },
+ {
+  "title": "Conducting Tours",
+  "author": "Marc Mancini",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL465614W",
+  "cover_id": 1574301
+ },
+ {
+  "title": "The economics of tourism destinations",
+  "author": "Norbert Vanhove",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL543886W",
+  "cover_id": 8641859
+ },
+ {
+  "title": "Tourism Planning",
+  "author": "Turgut Var",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL8104563W",
+  "cover_id": 1222207
+ },
+ {
+  "title": "Tourism Management",
+  "author": "Clare Inkson, Lynn Minnaert",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL21034707W",
+  "cover_id": 12622649
+ },
+ {
+  "title": "Consumer behaviour in tourism",
+  "author": "John Swarbrooke",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL748752W",
+  "cover_id": 1399989
+ },
+ {
+  "title": "Event management & event tourism",
+  "author": "Donald Getz",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL3356995W",
+  "cover_id": 2081491
+ },
+ {
+  "title": "Issues in cultural tourism studies",
+  "author": "Melanie K. Smith",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL5968762W",
+  "cover_id": 1212431
+ },
+ {
+  "title": "Vacationscape",
+  "author": "Clare A. Gunn",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL3344618W",
+  "cover_id": 8555102
+ },
+ {
+  "title": "Indonesia handbook",
+  "author": "Bill Dalton",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL3179761W",
+  "cover_id": 11959359
+ },
+ {
+  "title": "Advances in hospitality and leisure",
+  "author": "Joseph S. Chen",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL19512848W",
+  "cover_id": 11585525
+ },
+ {
+  "title": "Encyclopedia of tourism",
+  "author": "Jafar Jafari",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL18142558W",
+  "cover_id": 8342500
+ },
+ {
+  "title": "The business of hotels",
+  "author": "Medlik, S.",
+  "subject": "Tourism and Hospitality",
+  "ol_work_key": "/works/OL2088827W",
+  "cover_id": 12159134
+ }
+]
