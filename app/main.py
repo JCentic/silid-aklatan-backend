@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.errors import UnexpectedErrorMiddleware
-from app.routers import health
+from app.routers import auth, health
 
 
 def create_app(allowed_origins: list[str]) -> FastAPI:
@@ -24,6 +24,7 @@ def create_app(allowed_origins: list[str]) -> FastAPI:
     )
 
     app.include_router(health.router)
+    app.include_router(auth.router)
     return app
 
 

@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import urlparse
 
 from pydantic import SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
@@ -24,6 +25,9 @@ class Settings(BaseSettings):
     # SecretStr keeps the password out of printed settings.
     database_url: SecretStr
 
+    # Supabase project URL, for example: https://your-project-ref.supabase.co
+    supabase_url: str
+
     @field_validator("allowed_origins")
     @classmethod
     def check_origins(cls, origins: list[str]) -> list[str]:
@@ -39,6 +43,16 @@ class Settings(BaseSettings):
     def check_database_url(cls, url: SecretStr) -> SecretStr:
         if not url.get_secret_value().startswith(DATABASE_URL_PREFIX):
             raise ValueError(f"must start with '{DATABASE_URL_PREFIX}'")
+        return url
+
+    @field_validator("supabase_url")
+    @classmethod
+    def check_supabase_url(cls, url: str) -> str:
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError("must be an 'https://' address")
+        if url.endswith("/") or parsed.path or parsed.query or parsed.fragment:
+            raise ValueError("must be the base project address with no path or trailing '/'")
         return url
 
 
