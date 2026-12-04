@@ -185,6 +185,33 @@ Authorization: Bearer <access_token>
 | `403` | The token is valid, but the email is not a `@dnsc.edu.ph` address. Subdomains are refused. |
 | `503` | The backend could not get Supabase's public keys. Try again later. |
 
+### Profiles and roles
+Call `GET /me` after sign-in. The first call creates a `student` profile. It returns `user_id`, `email`, `name`, `role` (`student`, `librarian`, or `admin`), `student_id`, and `needs_student_id`.
+
+`PUT /me/student-id` with `{"student_id": "2023-00123"}` saves a student's ID, one time only. It must be 4 to 20 digits or dashes.
+
+| Status | Meaning |
+|---|---|
+| `200` | Done. |
+| `403` | The account is not active, or this role is not allowed. |
+| `409` | No profile yet, the ID is already saved or used by another account, or the email belongs to another profile. Read `detail`. |
+| `422` | Wrong input. The answer does not repeat what was sent. |
+
+`GET /auth/me` also refuses accounts that are not active.
+
+Until account management exists, these are done by hand in the Supabase SQL editor. Check the email before running one.
+
+```sql
+-- Make the first admin. That person must sign in and call GET /me first.
+update public.profiles set role = 'admin' where email = 'name@dnsc.edu.ph';
+-- Turn an account off.
+update public.profiles set is_active = false where email = 'name@dnsc.edu.ph';
+-- Clear a wrong student ID, so the student can enter it again.
+update public.profiles set student_id = null where email = 'name@dnsc.edu.ph';
+```
+
+Demo accounts are made in Supabase under **Authentication**, as confirmed users with a password and a `@dnsc.edu.ph` address.
+
 The backend checks the token with Supabase's public keys and does not ask Supabase about each request. A token therefore keeps working until it expires, even if the user was signed out or deleted.
 
 Errors use `{"detail": ...}`:

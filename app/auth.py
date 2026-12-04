@@ -20,6 +20,7 @@ EXPECTED_AUDIENCE = "authenticated"
 # Supabase Edge caches jwks.json for 10 minutes; keep app cache shorter.
 JWKS_CACHE_SECONDS = 300
 JWKS_TIMEOUT_SECONDS = 5
+MAX_NAME_LENGTH = 200
 
 
 class SigningKeyProvider(Protocol):
@@ -71,6 +72,16 @@ def get_jwk_client() -> SigningKeyProvider:
     return _cached_jwk_client(get_settings().supabase_url)
 
 
+def read_display_name(payload: dict) -> str | None:
+    """The name from the token. The user may be able to edit it, so never trust it."""
+    metadata = payload.get("user_metadata")
+    name = metadata.get("full_name") if isinstance(metadata, dict) else None
+    if not isinstance(name, str):
+        return None
+    # PostgreSQL cannot save the zero character.
+    return name.replace("\x00", "").strip()[:MAX_NAME_LENGTH] or None
+
+
 def verify_access_token(
     token: str,
     jwk_client: SigningKeyProvider,
@@ -116,4 +127,4 @@ def verify_access_token(
     if not isinstance(email, str) or not is_allowed_school_email(email):
         raise ForbiddenEmailError("A @dnsc.edu.ph email address is required")
 
-    return AuthenticatedUser(user_id=user_id, email=email)
+    return AuthenticatedUser(user_id=user_id, email=email, name=read_display_name(payload))

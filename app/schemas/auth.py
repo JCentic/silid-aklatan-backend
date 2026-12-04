@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class AuthenticatedUser(BaseModel):
@@ -6,3 +6,5 @@ class AuthenticatedUser(BaseModel):
 
     user_id: str
     email: str
+    # The Google name, for display only. It is left out of responses.
+    name: str | None = Field(default=None, exclude=True)
