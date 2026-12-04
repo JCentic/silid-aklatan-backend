@@ -1,6 +1,6 @@
 """Rules for the catalog. Who may call these is checked by the router."""
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -28,18 +28,44 @@ def save(db: Session) -> None:
         raise
 
 
-def get_book(db: Session, book_id: int) -> Book:
+def get_book(db: Session, book_id: int, *, include_retired: bool = True) -> Book:
+    """A caller who may not see retired books gets "not found" for one."""
     book = db.get(Book, book_id)
-    if book is None:
+    if book is None or (book.is_retired and not include_retired):
         raise BookNotFoundError
     return book
 
 
-def list_books(db: Session, page: int, page_size: int) -> tuple[list[Book], int]:
-    """One page of all books, retired ones too, ordered by title."""
-    total = db.scalar(select(func.count()).select_from(Book))
+def search_books(
+    db: Session,
+    page: int,
+    page_size: int,
+    *,
+    include_retired: bool,
+    q: str | None = None,
+    subject: str | None = None,
+    available_only: bool = False,
+) -> tuple[list[Book], int]:
+    """One page of the matching books, ordered by title, and how many match in all."""
+    filters = []
+    # Phase 11: "available only" must also leave out books with every copy taken.
+    if available_only or not include_retired:
+        filters.append(Book.is_retired.is_(False))
+    if subject:
+        filters.append(Book.subject == subject)
+    if q:
+        # autoescape makes % and _ ordinary characters.
+        filters.append(
+            or_(
+                Book.title.icontains(q, autoescape=True),
+                Book.author.icontains(q, autoescape=True),
+            )
+        )
+
+    total = db.scalar(select(func.count()).select_from(Book).where(*filters))
     books = db.scalars(
         select(Book)
+        .where(*filters)
         # The ID keeps the order the same between pages.
         .order_by(func.lower(Book.title), Book.id)
         .offset((page - 1) * page_size)

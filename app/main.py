@@ -28,7 +28,8 @@ def create_app(allowed_origins: list[str]) -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(me.router)
-    app.include_router(books.router)
+    app.include_router(books.reading)
+    app.include_router(books.managing)
     return app
 
 
