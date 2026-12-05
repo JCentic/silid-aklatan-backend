@@ -8,7 +8,7 @@ two requests cannot block each other forever.
 import uuid
 from typing import NoReturn
 
-from sqlalchemy import Row, Select, func, select
+from sqlalchemy import ColumnElement, Row, Select, func, select
 from sqlalchemy.orm import Session
 
 from app.models.book import Book
@@ -54,36 +54,58 @@ def refuse(db: Session, error: Exception) -> NoReturn:
     raise error
 
 
-def lock_student(db: Session, profile_id: uuid.UUID) -> Profile:
-    """Lock the student's row, so their requests are handled one at a time."""
-    # The sign-in check already read this row, so it must be read again.
-    profile = db.scalars(
+def lock_profile(db: Session, profile_id: uuid.UUID) -> Profile:
+    """Lock a student's row, so changes to their records happen one at a time."""
+    # The row may have been read already, so it must be read again.
+    return db.scalars(
         select(Profile)
         .where(Profile.id == profile_id)
         .with_for_update()
         .execution_options(populate_existing=True)
     ).one()
-    if profile.role != Role.STUDENT or not profile.is_active:
+
+
+def is_active_student(profile: Profile) -> bool:
+    return profile.role == Role.STUDENT and profile.is_active
+
+
+def lock_student(db: Session, profile_id: uuid.UUID) -> Profile:
+    """The caller's own row, locked."""
+    profile = lock_profile(db, profile_id)
+    if not is_active_student(profile):
         refuse(db, NotAnActiveStudentError())
     return profile
 
 
-def request_book(db: Session, profile_id: uuid.UUID, book_id: int) -> Row:
-    """Make one `Requested` record, if every rule allows it."""
-    student = lock_student(db, profile_id)
-    if student.student_id is None:
-        refuse(db, StudentIdMissingError())
+def lock_book(db: Session, book_id: int) -> Row:
+    """Lock a book that can be borrowed, so two students cannot take the last copy.
 
-    # Lock the book, so two students cannot both take the last copy. Only plain
-    # columns are read here: a count in the same query could be out of date
-    # after waiting for the lock.
+    Only plain columns are read: a count in the same query could be out of date
+    after waiting for the lock.
+    """
     book = db.execute(
         select(Book.is_retired, Book.copies_total).where(Book.id == book_id).with_for_update()
     ).one_or_none()
     if book is None or book.is_retired:
         refuse(db, BookNotFoundError())
+    return book
 
-    # Counted only now that both locks are held.
+
+def lock_record(db: Session, *conditions: ColumnElement[bool]) -> Transaction | None:
+    """Lock the one record that matches, and read it as it is after waiting."""
+    return db.scalars(
+        select(Transaction)
+        .where(*conditions)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ).one_or_none()
+
+
+def check_limits(db: Session, profile_id: uuid.UUID, book_id: int, copies_total: int) -> None:
+    """Refuse a new record that would break a rule.
+
+    Call this only while the student's row and the book's row are locked.
+    """
     held = db.scalars(
         select(Transaction.book_id).where(
             Transaction.profile_id == profile_id, Transaction.status.in_(HOLDING)
@@ -98,8 +120,18 @@ def request_book(db: Session, profile_id: uuid.UUID, book_id: int) -> Row:
         .select_from(Transaction)
         .where(Transaction.book_id == book_id, Transaction.status.in_(HOLDING))
     )
-    if taken >= book.copies_total:
+    if taken >= copies_total:
         refuse(db, NoCopyLeftError())
+
+
+def request_book(db: Session, profile_id: uuid.UUID, book_id: int) -> Row:
+    """Make one `Requested` record, if every rule allows it."""
+    student = lock_student(db, profile_id)
+    if student.student_id is None:
+        refuse(db, StudentIdMissingError())
+
+    book = lock_book(db, book_id)
+    check_limits(db, profile_id, book_id, book.copies_total)
 
     record = Transaction(
         profile_id=profile_id,
@@ -115,12 +147,7 @@ def request_book(db: Session, profile_id: uuid.UUID, book_id: int) -> Row:
 def cancel_request(db: Session, profile_id: uuid.UUID, record_id: int) -> Row:
     """Drop the caller's own waiting record. Doing it twice changes nothing."""
     lock_student(db, profile_id)
-    record = db.scalars(
-        select(Transaction)
-        .where(Transaction.id == record_id, Transaction.profile_id == profile_id)
-        .with_for_update()
-        .execution_options(populate_existing=True)
-    ).one_or_none()
+    record = lock_record(db, Transaction.id == record_id, Transaction.profile_id == profile_id)
     if record is None:
         refuse(db, BorrowNotFoundError())
     if record.status != Status.CANCELLED:

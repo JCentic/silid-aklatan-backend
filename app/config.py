@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlparse
 
-from pydantic import SecretStr, ValidationError, field_validator
+from pydantic import Field, SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict, SettingsError
 
 # The .env file next to the app folder, wherever the app is started from.
@@ -27,6 +27,9 @@ class Settings(BaseSettings):
 
     # Supabase project URL, for example: https://your-project-ref.supabase.co
     supabase_url: str
+
+    # How many days after handover a book is due. Staff may choose another day.
+    borrow_days: int = Field(default=7, ge=1, le=30)
 
     @field_validator("allowed_origins")
     @classmethod
