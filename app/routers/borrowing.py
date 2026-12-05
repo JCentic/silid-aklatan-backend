@@ -2,24 +2,28 @@
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy import Row
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_db, require_role
+from app.config import get_settings
+from app.dependencies import expire_pickups, get_db, require_role
 from app.models.profile import Profile, Role
+from app.models.transaction import Status
 from app.schemas.borrowing import BorrowedBook, BorrowOut, BorrowPage, BorrowRequestCreate
 from app.services import borrowing
 from app.services.books import BookNotFoundError
+from app.services.deadlines import is_overdue, pickup_deadline
 
 require_student = require_role(Role.STUDENT)
 
 # The check is on the router, so no path can be added without one.
 router = APIRouter(
     tags=["borrowing"],
-    dependencies=[Depends(require_student)],
+    dependencies=[Depends(require_student), Depends(expire_pickups)],
     responses={
         401: {"description": "Not authenticated or invalid token"},
         403: {"description": "Not an active student"},
@@ -40,6 +44,7 @@ ERRORS: dict[type[Exception], tuple[int, str]] = {
         f"You can have at most {borrowing.MAX_HELD} books at a time",
     ),
     borrowing.NoCopyLeftError: (status.HTTP_409_CONFLICT, "No copy of this book is left"),
+    borrowing.OverdueError: (status.HTTP_409_CONFLICT, "Return your overdue book first"),
     borrowing.BorrowNotFoundError: (status.HTTP_404_NOT_FOUND, "Borrow record not found"),
     borrowing.CannotCancelError: (status.HTTP_409_CONFLICT, "This record cannot be cancelled"),
 }
@@ -56,6 +61,9 @@ def borrow_errors() -> Iterator[None]:
 
 def to_response(row: Row) -> BorrowOut:
     record = row.Transaction
+    pickup_until = None
+    if record.status == Status.READY and record.ready_at is not None:
+        pickup_until = pickup_deadline(record.ready_at, get_settings().pickup_days)
     return BorrowOut(
         id=record.id,
         status=record.status,
@@ -66,6 +74,8 @@ def to_response(row: Row) -> BorrowOut:
         due_at=record.due_at,
         returned_at=record.returned_at,
         reason=record.reason,
+        pickup_until=pickup_until,
+        is_overdue=is_overdue(record, datetime.now(UTC)),
         book=BorrowedBook(
             id=record.book_id, title=row.title, author=row.author, cover_id=row.cover_id
         ),

@@ -17,6 +17,7 @@ from app.config import Settings, get_settings
 from app.database import SessionLocal
 from app.models.profile import Profile, Role
 from app.schemas.auth import AuthenticatedUser
+from app.services.deadlines import expire_old_pickups
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -118,6 +119,16 @@ def require_role(*roles: Role) -> Callable[..., Profile]:
         return profile
 
     return check_role
+
+
+def expire_pickups(
+    db: Session = Depends(get_db), settings: Settings = Depends(get_settings)
+) -> None:
+    """Free the copies of old pickups before a request reads or changes them.
+
+    List it after the role check, so callers who are refused change nothing.
+    """
+    expire_old_pickups(db, settings.pickup_days)
 
 
 # An admin can do everything a librarian can do.
