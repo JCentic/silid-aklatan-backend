@@ -325,7 +325,7 @@ Only active students. Staff get `403`. A student ID is not needed.
 
 The answer has `recommendations` (each with `book` and a `reason`), `message` (text to show when there is no book, otherwise empty), and `remaining_today`.
 
-The backend removes emails and ID-like numbers from the message, finds up to 20 matching books with PostgreSQL full-text search, and sends the AI only the message and each book's number, title, author, and subject. Book details and copies come from the database. The `reason` is written by the AI and is not checked. No message or answer is saved. The page should tell students not to type personal details, because the removal will not catch everything.
+The backend removes emails and ID-like numbers from the message, finds up to 20 matching books with PostgreSQL full-text search (a word with a root of 4 or more letters also matches longer words, so "fish" finds "Fisheries"; exact matches come first), and sends the AI only the message and each book's number, title, author, and subject. Book details and copies come from the database. The `reason` is written by the AI and is not checked. No message or answer is saved. The page should tell students not to type personal details, because the removal will not catch everything.
 
 Each student has 5 requests a day (`CHAT_DAILY_LIMIT`), starting again at midnight Philippine time, and may send 3 messages a minute (`CHAT_PER_MINUTE`). A search with no match, and a failed AI call, do not count toward the 5.
 

@@ -221,6 +221,71 @@ def test_any_word_matches_and_retired_books_are_left_out(
     assert sorted(book.id for book in ai.calls[0][1]) == sorted(found)
 
 
+def add_book(database: Engine, title: str, subject: str = "Mathematics") -> None:
+    with database.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO public.books (title, author, subject)"
+                " VALUES (:title, 'Ana Cruz', :subject)"
+            ),
+            {"title": title, "subject": subject},
+        )
+
+
+def sent(ai: FakeAI) -> list[str]:
+    return [book.title for book in ai.calls[0][1]]
+
+
+def test_a_word_also_finds_longer_words_and_exact_matches_come_first(
+    student: TestClient, database: Engine, ai: FakeAI
+) -> None:
+    # Only the longer word, and its title sorts first.
+    add_book(database, "About the Sea", "Marine Biology and Fisheries")
+    add_book(database, "Zebra Fish")
+
+    ask(student, "fish")
+
+    assert sent(ai)[-1] == "About the Sea"
+    assert sorted(sent(ai)[:2]) == ["Fish Farming Basics", "Zebra Fish"]
+    assert len(sent(ai)) == 3
+
+
+def test_the_root_of_a_word_is_widened(
+    student: TestClient, database: Engine, ai: FakeAI
+) -> None:
+    add_book(database, "Mathematical Puzzles", "Education and Teaching")
+
+    # "maths" has the root "math", which has four letters.
+    ask(student, "maths")
+
+    assert sent(ai) == ["Mathematical Puzzles"]
+
+
+@pytest.mark.parametrize("message", ["cars", "art", "car"])
+def test_a_short_root_is_not_widened(
+    student: TestClient, database: Engine, ai: FakeAI, message: str
+) -> None:
+    add_book(database, "Career Guide for the Carnivore Artist")
+
+    assert ask(student, message).json()["message"] == chat.NOTHING_FOUND
+    assert ai.calls == []
+
+
+def test_a_number_is_not_widened(student: TestClient, database: Engine, ai: FakeAI) -> None:
+    add_book(database, "Records 20245")
+
+    assert ask(student, "2024").json()["message"] == chat.NOTHING_FOUND
+
+
+def test_a_retired_book_is_not_found_by_a_longer_word(
+    student: TestClient, database: Engine, ai: FakeAI
+) -> None:
+    # Book 4 is retired and has "Fishing" and "Fisheries".
+    ask(student, "fish")
+
+    assert sent(ai) == ["Fish Farming Basics"]
+
+
 def test_the_best_matches_come_first_and_only_twenty_are_sent(
     student: TestClient, database: Engine, ai: FakeAI
 ) -> None:
