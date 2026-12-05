@@ -17,7 +17,9 @@ from app.config import Settings, get_settings
 from app.database import SessionLocal
 from app.models.profile import Profile, Role
 from app.schemas.auth import AuthenticatedUser
+from app.services.ai import Recommender, cloudflare_recommender
 from app.services.deadlines import expire_old_pickups
+from app.services.rate_limit import limiter
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -31,12 +33,22 @@ def get_db() -> Iterator[Session]:
         yield session
 
 
+def enforce_rate_limit(key: tuple[str, str], limit: int, detail: str) -> None:
+    wait = limiter.wait_seconds(key, limit)
+    if wait:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=detail,
+            headers={"Retry-After": str(wait)},
+        )
+
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     jwk_client: SigningKeyProvider = Depends(get_jwk_client),
     settings: Settings = Depends(get_settings),
 ) -> AuthenticatedUser:
-    """Verify the Bearer token and return the caller's identity."""
+    """Verify the Bearer token, limit how often the account calls, and return who it is."""
     if credentials is None or credentials.scheme.lower() != "bearer":
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -45,7 +57,7 @@ def get_current_user(
         )
 
     try:
-        return verify_access_token(
+        user = verify_access_token(
             token=credentials.credentials,
             jwk_client=jwk_client,
             supabase_url=settings.supabase_url,
@@ -66,6 +78,14 @@ def get_current_user(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=str(error),
         ) from None
+
+    # Counted only for a verified token, so nobody can use up another account's limit.
+    enforce_rate_limit(
+        ("all", user.user_id),
+        settings.requests_per_minute,
+        "Too many requests. Please wait a moment.",
+    )
+    return user
 
 
 def get_user_id(user: AuthenticatedUser) -> uuid.UUID:
@@ -129,6 +149,30 @@ def expire_pickups(
     List it after the role check, so callers who are refused change nothing.
     """
     expire_old_pickups(db, settings.pickup_days)
+
+
+def get_recommender(settings: Settings = Depends(get_settings)) -> Recommender | None:
+    """The AI call, or nothing when Cloudflare is not set up."""
+    if settings.cloudflare_account_id is None or settings.cloudflare_api_token is None:
+        return None
+    return cloudflare_recommender(
+        settings.cloudflare_account_id,
+        settings.cloudflare_api_token.get_secret_value(),
+        settings.ai_model,
+    )
+
+
+require_student = require_role(Role.STUDENT)
+
+
+def limit_chat_messages(
+    student: Profile = Depends(require_student), settings: Settings = Depends(get_settings)
+) -> None:
+    enforce_rate_limit(
+        ("chat", str(student.id)),
+        settings.chat_per_minute,
+        "Too many chatbot messages. Please wait a moment.",
+    )
 
 
 # An admin can do everything a librarian can do.

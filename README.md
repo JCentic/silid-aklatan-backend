@@ -31,6 +31,13 @@ Copy-Item .env.example .env
 | `SUPABASE_URL` | Yes | The Supabase project URL, such as `https://your-project-ref.supabase.co`. It starts with `https://`, with no path and no `/` at the end. |
 | `BORROW_DAYS` | No | How many days after handover a book is due. 7 if left out; 1 to 30. |
 | `PICKUP_DAYS` | No | A record marked ready may be picked up until the end of this many days later. 2 if left out; 1 to 14. |
+| `CLOUDFLARE_ACCOUNT_ID` | For the chatbot | The Cloudflare account ID. Without it and the token, only the chatbot is off. |
+| `CLOUDFLARE_API_TOKEN` | For the chatbot | A Cloudflare API token that may use Workers AI. Secret. |
+| `AI_MODEL` | No | The Workers AI model. `@cf/meta/llama-3.3-70b-instruct-fp8-fast` if left out. |
+| `CHAT_DAILY_LIMIT` | No | Chatbot requests for each student in one day. 5 if left out; 1 to 100. |
+| `CHAT_SYSTEM_DAILY_LIMIT` | No | AI calls for everyone together in one day. 50 if left out; 1 to 10000. |
+| `CHAT_PER_MINUTE` | No | Chatbot messages one student may send in a minute. 3 if left out; 1 to 60. |
+| `REQUESTS_PER_MINUTE` | No | Requests one signed-in account may send in a minute. 120 if left out; 1 to 10000. |
 
 Real environment variables win over `.env`. The app does not start if a needed setting is missing or wrong. Never commit `.env`.
 
@@ -294,6 +301,11 @@ Demo accounts are made in Supabase under **Authentication**, as confirmed users 
 
 The backend checks the token with Supabase's public keys and does not ask Supabase about each request. A token therefore keeps working until it expires, even if the user was signed out or deleted.
 
+### Rate limits
+A signed-in account may send 120 requests a minute, to all endpoints together (`REQUESTS_PER_MINUTE`). After that the answer is `429` `Too many requests. Please wait a moment.`, with a `Retry-After` header in seconds.
+
+The counts are kept in the server's memory, so they start again when it restarts, and each server process counts on its own. Calls without a valid token, and the health checks, are not counted. This slows down misuse by an account. It cannot stop a large network attack.
+
 Errors use `{"detail": ...}`:
 
 | Status | `detail` |
@@ -303,6 +315,29 @@ Errors use `{"detail": ...}`:
 | `500`, unexpected error | Always `"Internal server error"` |
 
 The logs for unexpected errors show the error type and where it happened, not its text.
+
+### Chatbot
+Only active students. Staff get `403`. A student ID is not needed.
+
+| Method and path | Does | Success |
+|---|---|---|
+| `POST /chat/recommendations` with `message` (1 to 300 characters) | Recommend up to 3 catalog books | `200` |
+
+The answer has `recommendations` (each with `book` and a `reason`), `message` (text to show when there is no book, otherwise empty), and `remaining_today`.
+
+The backend removes emails and ID-like numbers from the message, finds up to 20 matching books with PostgreSQL full-text search, and sends the AI only the message and each book's number, title, author, and subject. Book details and copies come from the database. The `reason` is written by the AI and is not checked. No message or answer is saved. The page should tell students not to type personal details, because the removal will not catch everything.
+
+Each student has 5 requests a day (`CHAT_DAILY_LIMIT`), starting again at midnight Philippine time, and may send 3 messages a minute (`CHAT_PER_MINUTE`). A search with no match, and a failed AI call, do not count toward the 5.
+
+All students together share 50 AI calls a day (`CHAT_SYSTEM_DAILY_LIMIT`), starting again at 00:00 UTC (8:00 AM Philippine time), when Cloudflare's free amount does. Failed calls count here.
+
+| Answer | `detail` |
+|---|---|
+| `422` | The message is empty or too long, or there are other fields |
+| `429` | `You have used today's 5 chatbot requests` |
+| `429` | `Too many chatbot messages. Please wait a moment.` |
+| `503` | `The chatbot has reached today's limit for everyone. Use catalog search.` |
+| `503` | `The chatbot is not available right now. Use catalog search.` |
 
 ## Book import
 The fetch script asks Open Library for books and saves them to a data file. It does not touch a database. It sends at most 1 request a second, identifies itself with the app name only, and stops at the first error or refusal without saving.

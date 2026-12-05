@@ -43,11 +43,21 @@ ALLOWED_ORIGIN = "http://allowed.test"
 os.environ["ALLOWED_ORIGINS"] = f'["{ALLOWED_ORIGIN}"]'
 # A made-up project address. The tests never call Supabase.
 os.environ["SUPABASE_URL"] = "https://test.supabase.co"
+# Empty, so a real token in a personal .env file is never used by the tests.
+os.environ["CLOUDFLARE_ACCOUNT_ID"] = ""
+os.environ["CLOUDFLARE_API_TOKEN"] = ""
 os.environ["DATABASE_URL"] = (
     TEST_DATABASE_URL or "postgresql+psycopg://unused:unused@localhost:1/unused_test"
 )
 
 from app.main import app  # noqa: E402
+from app.services.rate_limit import limiter  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def fresh_rate_limits() -> None:
+    """Each test starts with no counted requests."""
+    limiter.clear()
 
 
 @pytest.fixture
@@ -86,6 +96,11 @@ def database(migrated_database: str) -> Iterator[Engine]:
     """The test database with empty tables."""
     engine = create_engine(migrated_database, hide_parameters=True)
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE public.transactions, public.profiles, public.books RESTART IDENTITY"))
+        connection.execute(
+            text(
+                "TRUNCATE public.chat_daily_totals, public.chat_usage, public.transactions,"
+                " public.profiles, public.books RESTART IDENTITY"
+            )
+        )
     yield engine
     engine.dispose()
