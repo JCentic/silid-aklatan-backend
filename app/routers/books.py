@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy.orm import Session
 
-from app.dependencies import get_current_profile, get_db, require_staff
+from app.dependencies import expire_pickups, get_current_profile, get_db, require_staff
 from app.models.book import Subject
 from app.models.profile import Profile, Role
 from app.schemas.book import (
@@ -30,13 +30,13 @@ SIGN_IN_ERRORS = {
 reading = APIRouter(
     prefix="/books",
     tags=["books"],
-    dependencies=[Depends(get_current_profile)],
+    dependencies=[Depends(get_current_profile), Depends(expire_pickups)],
     responses=SIGN_IN_ERRORS | {403: {"description": "Not an active school account"}},
 )
 managing = APIRouter(
     prefix="/books",
     tags=["books"],
-    dependencies=[Depends(require_staff)],
+    dependencies=[Depends(require_staff), Depends(expire_pickups)],
     responses=SIGN_IN_ERRORS | {403: {"description": "Not active staff"}},
 )
 

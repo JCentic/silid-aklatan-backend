@@ -30,6 +30,7 @@ Copy-Item .env.example .env
 | `TEST_DATABASE_URL` | For tests | A database only for tests. It must be on this computer, and its name must end in `_test`. |
 | `SUPABASE_URL` | Yes | The Supabase project URL, such as `https://your-project-ref.supabase.co`. It starts with `https://`, with no path and no `/` at the end. |
 | `BORROW_DAYS` | No | How many days after handover a book is due. 7 if left out; 1 to 30. |
+| `PICKUP_DAYS` | No | A record marked ready may be picked up until the end of this many days later. 2 if left out; 1 to 14. |
 
 Real environment variables win over `.env`. The app does not start if a needed setting is missing or wrong. Never commit `.env`.
 
@@ -255,6 +256,7 @@ A student holds at most 3 books, 1 copy of a title, and a title is held by at mo
 | `409` | `You already have this book` |
 | `409` | `You can have at most 3 books at a time` |
 | `409` | `No copy of this book is left` |
+| `409` | `Return your overdue book first` |
 | `404` | `Borrow record not found` (unknown, or another student's) |
 | `409` | `This record cannot be cancelled` |
 
@@ -263,7 +265,7 @@ Only active librarians and admins. Students get `403`.
 
 | Method and path | Does | Success |
 |---|---|---|
-| `GET /borrow-requests?status=Requested` | Records with one status (`Requested`, `Ready for pickup`, `Borrowed`, or `Returned`), oldest first. `Returned` is newest return first. | `200` |
+| `GET /borrow-requests?status=Requested` | Records with one status (`Requested`, `Ready for pickup`, `Borrowed`, `Returned`, or `Expired`), oldest first. `Returned` is newest return first. | `200` |
 | `POST /borrow-requests/{id}/ready` | Mark a `Requested` record ready for pickup | `200` |
 | `POST /borrow-requests/{id}/reject` with `reason` | Reject a `Requested` or `Ready for pickup` record | `200` |
 | `POST /borrow-requests/{id}/handover`, optional `due_date` | Give out a `Requested` or `Ready for pickup` record | `200` |
@@ -271,7 +273,11 @@ Only active librarians and admins. Students get `403`.
 | `POST /students/find` with `student_id` | One student and the books they hold. A `POST`, so the ID stays out of web addresses. | `200` |
 | `POST /walk-ins` with `student_id`, `book_id`, optional `due_date` | Give a book at the desk. A waiting request for that title is handed over instead. | `201` new, `200` handed over |
 
-A due date is a day in the Philippines (UTC+8) and the book is due at the end of it. Left out, it is `BORROW_DAYS` days after handover. A chosen date may be from today to 30 days ahead. Expiry and overdue are not checked yet.
+A due date is a day in the Philippines (UTC+8) and the book is due at the end of it. Left out, it is `BORROW_DAYS` days after handover. A chosen date may be from today to 30 days ahead.
+
+A `Ready for pickup` record may be picked up until `pickup_until`, the end of the second day after it was marked ready (`PICKUP_DAYS`). After that it becomes `Expired` and the copy is free. No timed job is used: old pickups are saved as `Expired` when borrow records or books are next read or changed.
+
+A `Borrowed` record is overdue after its due date (`is_overdue`). A student with an overdue book cannot request, borrow at a walk-in, or receive a handover until it is returned.
 
 | Answer | `detail` |
 |---|---|
@@ -280,6 +286,7 @@ A due date is a day in the Philippines (UTC+8) and the book is due at the end of
 | `409` | `This record cannot be rejected` |
 | `409` | `This record cannot be handed over` |
 | `409` | `This account is not an active student` |
+| `409` | `The student has an overdue book` |
 | `409` | `The due date must be from today to 30 days from today` |
 | `409` | `The student already has this book`, `The student already has 3 books`, or `No copy of this book is left` |
 

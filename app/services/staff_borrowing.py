@@ -4,10 +4,11 @@ Locks are taken in the same order as in services/borrowing.py: the student's
 profile, then the book, then the record. A step may skip a lock it does not
 need, but never changes the order.
 
-Pickup expiry and the overdue block come in phase 12. Nothing here checks them.
+Old pickups are saved as `Expired` before any of this runs (services/deadlines.py).
+A student with a late book gets no other book.
 """
 
-from datetime import UTC, date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 
 from sqlalchemy import Row, Select, func, select
 from sqlalchemy.orm import Session
@@ -18,6 +19,7 @@ from app.models.transaction import HOLDING, WAITING, Status, Transaction
 from app.services.borrowing import (
     BorrowNotFoundError,
     check_limits,
+    check_not_overdue,
     is_active_student,
     lock_book,
     lock_profile,
@@ -25,10 +27,8 @@ from app.services.borrowing import (
     records_with_books,
     refuse,
 )
+from app.services.deadlines import PHILIPPINE_TIME, end_of_day, philippine_day
 
-# The Philippines has no summer time, so a fixed difference is enough.
-PHILIPPINE_TIME = timezone(timedelta(hours=8))
-END_OF_DAY = time(23, 59, 59)
 # The furthest day staff may choose, counted from the handover day.
 MAX_DUE_DAYS = 30
 
@@ -63,11 +63,11 @@ class NotBorrowedError(Exception):
 
 def due_moment(chosen: date | None, borrow_days: int, now: datetime) -> datetime:
     """The end of the due day, in Philippine time."""
-    today = now.astimezone(PHILIPPINE_TIME).date()
+    today = philippine_day(now)
     day = chosen or today + timedelta(days=borrow_days)
     if not today <= day <= today + timedelta(days=MAX_DUE_DAYS):
         raise BadDueDateError
-    return datetime.combine(day, END_OF_DAY, PHILIPPINE_TIME)
+    return end_of_day(day)
 
 
 def records_for_staff() -> Select:
@@ -155,6 +155,7 @@ def hand_over(db: Session, record_id: int, due_date: date | None, borrow_days: i
         refuse(db, CannotHandOverError())
     if not is_active_student(student):
         refuse(db, InactiveStudentError())
+    check_not_overdue(db, student.id)
     try:
         due = due_moment(due_date, borrow_days, now)
     except BadDueDateError as error:
@@ -213,6 +214,7 @@ def walk_in(
         refuse(db, StudentNotFoundError())
     if not student.is_active:
         refuse(db, InactiveStudentError())
+    check_not_overdue(db, student.id)
     book = lock_book(db, book_id)
     try:
         due = due_moment(due_date, borrow_days, now)
