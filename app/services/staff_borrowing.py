@@ -1,4 +1,4 @@
-"""What staff do with borrow records: review, hand over, and walk-ins.
+"""What staff do with borrow records: review, hand over, walk-ins, and returns.
 
 Locks are taken in the same order as in services/borrowing.py: the student's
 profile, then the book, then the record. A step may skip a lock it does not
@@ -57,6 +57,10 @@ class BadDueDateError(Exception):
     pass
 
 
+class NotBorrowedError(Exception):
+    """Only a `Borrowed` record can be returned."""
+
+
 def due_moment(chosen: date | None, borrow_days: int, now: datetime) -> datetime:
     """The end of the due day, in Philippine time."""
     today = now.astimezone(PHILIPPINE_TIME).date()
@@ -79,14 +83,21 @@ def get_staff_record(db: Session, record_id: int) -> Row:
 
 
 def list_records(db: Session, status: str, page: int, page_size: int) -> tuple[list[Row], int]:
-    """One page of the records with this status, oldest first."""
+    """One page of the records with this status.
+
+    Returned records come newest return first. The others come oldest first.
+    """
+    if status == Status.RETURNED:
+        order = (Transaction.returned_at.desc(), Transaction.id.desc())
+    else:
+        order = (Transaction.created_at, Transaction.id)
     total = db.scalar(
         select(func.count()).select_from(Transaction).where(Transaction.status == status)
     )
     rows = db.execute(
         records_for_staff()
         .where(Transaction.status == status)
-        .order_by(Transaction.created_at, Transaction.id)
+        .order_by(*order)
         .offset((page - 1) * page_size)
         .limit(page_size)
     ).all()
@@ -149,6 +160,21 @@ def hand_over(db: Session, record_id: int, due_date: date | None, borrow_days: i
     except BadDueDateError as error:
         refuse(db, error)
     give_out(record, now, due)
+    db.commit()
+    return get_staff_record(db, record_id)
+
+
+def take_back(db: Session, record_id: int) -> Row:
+    """Record that the book came back, which frees the copy.
+
+    Nothing about the student or the book is checked, because the book is
+    physically here. Only the record is locked: freeing a copy breaks no limit.
+    """
+    record = locked_record(db, record_id)
+    if record.status != Status.BORROWED:
+        refuse(db, NotBorrowedError())
+    record.status = Status.RETURNED
+    record.returned_at = datetime.now(UTC)
     db.commit()
     return get_staff_record(db, record_id)
 

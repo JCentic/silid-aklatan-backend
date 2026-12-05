@@ -1,4 +1,4 @@
-"""Review, handover, and walk-in tests. They use the local test database."""
+"""Review, handover, walk-in, and return tests. They use the local test database."""
 
 import logging
 import uuid
@@ -34,6 +34,7 @@ STAFF_ENDPOINTS = [
     ("POST", "/borrow-requests/1/ready", None),
     ("POST", "/borrow-requests/1/reject", {"reason": "Damaged"}),
     ("POST", "/borrow-requests/1/handover", None),
+    ("POST", "/borrow-requests/1/return", None),
     ("POST", "/students/find", {"student_id": STUDENT_ID}),
     ("POST", "/walk-ins", {"student_id": STUDENT_ID, "book_id": 2}),
 ]
@@ -118,6 +119,7 @@ def test_an_admin_can_do_the_whole_flow(desk: TestClient, database: Engine) -> N
     assert desk.get("/borrow-requests").status_code == 200
     assert act(desk, "ready").status_code == 200
     assert act(desk, "handover").status_code == 200
+    assert act(desk, "return").status_code == 200
     assert find(desk).status_code == 200
     assert walk_in(desk, 2).status_code == 201
 
@@ -210,7 +212,7 @@ def test_a_reason_is_needed(desk: TestClient, database: Engine, body: dict) -> N
     assert statuses(database) == ["Requested"]
 
 
-@pytest.mark.parametrize("action", ["ready", "reject", "handover"])
+@pytest.mark.parametrize("action", ["ready", "reject", "handover", "return"])
 def test_an_unknown_record_is_not_found(desk: TestClient, action: str) -> None:
     body = {"reason": "No"} if action == "reject" else {}
 
@@ -445,6 +447,109 @@ def test_wrong_walk_in_input_is_refused(desk: TestClient, database: Engine, body
     assert statuses(database) == []
 
 
+# Returns
+
+
+def test_a_return_frees_the_copy(desk: TestClient, database: Engine) -> None:
+    handed = walk_in(desk, 1).json()
+
+    response = act(desk, "return")
+
+    assert response.status_code == 200
+    record = response.json()
+    assert record["status"] == "Returned"
+    assert record["returned_at"] is not None
+    assert (record["borrowed_at"], record["due_at"]) == (handed["borrowed_at"], handed["due_at"])
+    assert record["student"]["student_id"] == STUDENT_ID
+    assert desk.get("/books/1").json()["copies_available"] == 5
+    assert find(desk).json()["records"] == []
+    assert mine(desk, STUDENT)["items"][0]["status"] == "Returned"
+    assert mine(desk, STUDENT)["items"][0]["returned_at"] == record["returned_at"]
+
+
+def test_a_return_cannot_happen_twice(desk: TestClient, database: Engine) -> None:
+    sample(database, 1, status="Borrowed")
+    first = act(desk, "return").json()
+
+    again = act(desk, "return")
+
+    assert again.status_code == 409
+    assert again.json() == {"detail": "Only a borrowed record can be returned"}
+    returned = desk.get("/borrow-requests", params={"status": "Returned"}).json()
+    assert returned["items"][0]["returned_at"] == first["returned_at"]
+
+
+@pytest.mark.parametrize("status", [s for s in Status if s != Status.BORROWED])
+def test_only_a_borrowed_record_can_be_returned(
+    desk: TestClient, database: Engine, status: Status
+) -> None:
+    sample(database, 1, status=status)
+
+    response = act(desk, "return")
+
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Only a borrowed record can be returned"}
+    assert statuses(database) == [status]
+
+
+def test_a_late_book_can_be_returned(desk: TestClient, database: Engine) -> None:
+    sample(database, 1, status="Borrowed")
+    with database.begin() as connection:
+        connection.execute(
+            text("UPDATE public.transactions SET due_at = now() - interval '30 days'")
+        )
+
+    assert act(desk, "return").status_code == 200
+
+
+@pytest.mark.parametrize("change_to", ["is_active = false", "role = 'librarian'"])
+def test_a_return_does_not_depend_on_the_account(
+    desk: TestClient, database: Engine, change_to: str
+) -> None:
+    sample(database, 1, status="Borrowed")
+    change(database, change_to)
+
+    assert act(desk, "return").status_code == 200
+
+
+def test_a_retired_book_can_be_returned(desk: TestClient, database: Engine) -> None:
+    sample(database, 1, status="Borrowed")
+    with database.begin() as connection:
+        connection.execute(text("UPDATE public.books SET is_retired = true WHERE id = 1"))
+
+    assert act(desk, "return").status_code == 200
+    assert desk.get("/books/1").json()["copies_available"] == 0
+
+
+def test_a_return_makes_room_for_the_student(desk: TestClient, database: Engine) -> None:
+    for book_id in (1, 2, 3):
+        sample(database, book_id, status="Borrowed")
+    assert walk_in(desk, 4).status_code == 409
+
+    assert act(desk, "return").status_code == 200
+
+    # The same title again, now that only 2 books are held.
+    assert walk_in(desk, 1).status_code == 201
+
+
+def test_returned_records_are_listed_newest_return_first(
+    desk: TestClient, database: Engine
+) -> None:
+    for book_id in (1, 2, 3):
+        sample(database, book_id, status="Borrowed")
+    for record_id in (2, 3, 1):
+        assert act(desk, "return", record_id).status_code == 200
+
+    returned = desk.get("/borrow-requests", params={"status": "Returned"}).json()
+
+    assert [item["id"] for item in returned["items"]] == [1, 3, 2]
+    assert returned["total"] == 3
+    second = desk.get(
+        "/borrow-requests", params={"status": "Returned", "page": 2, "page_size": 1}
+    ).json()
+    assert [item["id"] for item in second["items"]] == [3]
+
+
 # Actions at the same moment
 
 
@@ -474,6 +579,11 @@ def set_status(status: str):
     ("other_action", "job", "error"),
     [
         (
+            "Returned",
+            lambda db: staff_borrowing.take_back(db, 1),
+            staff_borrowing.NotBorrowedError,
+        ),
+        (
             "Ready for pickup",
             lambda db: staff_borrowing.mark_ready(db, 1),
             staff_borrowing.NotRequestedError,
@@ -494,12 +604,13 @@ def set_status(status: str):
             staff_borrowing.CannotHandOverError,
         ),
     ],
-    ids=["two-ready", "cancel-then-reject", "cancel-then-handover", "reject-then-handover"],
+    ids=["two-returns", "two-ready", "cancel-then-reject", "cancel-then-handover", "reject-then-handover"],
 )
 def test_a_record_is_read_again_after_waiting(
     desk: TestClient, database: Engine, other_action: str, job, error: type[Exception]
 ) -> None:
-    sample(database, 1)
+    # A return starts from a book that is out; the others from a waiting request.
+    sample(database, 1, status="Borrowed" if other_action == "Returned" else "Requested")
 
     with pytest.raises(error):
         while_locked(database, lock_record_row(), set_status(other_action), job)
