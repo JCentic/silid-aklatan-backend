@@ -6,6 +6,7 @@ two requests cannot block each other forever.
 """
 
 import uuid
+from datetime import UTC, datetime
 from typing import NoReturn
 
 from sqlalchemy import ColumnElement, Row, Select, func, select
@@ -38,6 +39,10 @@ class LimitReachedError(Exception):
 
 class NoCopyLeftError(Exception):
     pass
+
+
+class OverdueError(Exception):
+    """The student has a book that is late, so cannot get another."""
 
 
 class BorrowNotFoundError(Exception):
@@ -75,6 +80,21 @@ def lock_student(db: Session, profile_id: uuid.UUID) -> Profile:
     if not is_active_student(profile):
         refuse(db, NotAnActiveStudentError())
     return profile
+
+
+def check_not_overdue(db: Session, profile_id: uuid.UUID) -> None:
+    """Refuse a student who has a late book. Call this while their row is locked."""
+    late = db.scalar(
+        select(Transaction.id)
+        .where(
+            Transaction.profile_id == profile_id,
+            Transaction.status == Status.BORROWED,
+            Transaction.due_at < datetime.now(UTC),
+        )
+        .limit(1)
+    )
+    if late is not None:
+        refuse(db, OverdueError())
 
 
 def lock_book(db: Session, book_id: int) -> Row:
@@ -129,6 +149,7 @@ def request_book(db: Session, profile_id: uuid.UUID, book_id: int) -> Row:
     student = lock_student(db, profile_id)
     if student.student_id is None:
         refuse(db, StudentIdMissingError())
+    check_not_overdue(db, profile_id)
 
     book = lock_book(db, book_id)
     check_limits(db, profile_id, book_id, book.copies_total)

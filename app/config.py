@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # How many days after handover a book is due. Staff may choose another day.
     borrow_days: int = Field(default=7, ge=1, le=30)
 
+    # A record marked ready may be picked up until the end of this many days later.
+    pickup_days: int = Field(default=2, ge=1, le=14)
+
     @field_validator("allowed_origins")
     @classmethod
     def check_origins(cls, origins: list[str]) -> list[str]:

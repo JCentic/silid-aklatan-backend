@@ -43,6 +43,10 @@ class BorrowOut(BaseModel):
     due_at: datetime | None
     returned_at: datetime | None
     reason: str | None
+    # The last moment to pick the book up. Only while `Ready for pickup`.
+    pickup_until: datetime | None
+    # A book that is still out after its due date.
+    is_overdue: bool
     book: BorrowedBook
 
 

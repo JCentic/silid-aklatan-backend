@@ -9,7 +9,7 @@ from sqlalchemy import Row
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
-from app.dependencies import get_db, require_staff
+from app.dependencies import expire_pickups, get_db, require_staff
 from app.routers.borrowing import RecordId, to_response
 from app.schemas.borrowing import (
     HandoverCreate,
@@ -26,7 +26,7 @@ from app.services.books import BookNotFoundError
 # The check is on the router, so no path can be added without one.
 router = APIRouter(
     tags=["staff borrowing"],
-    dependencies=[Depends(require_staff)],
+    dependencies=[Depends(require_staff), Depends(expire_pickups)],
     responses={
         401: {"description": "Not authenticated or invalid token"},
         403: {"description": "Not active staff"},
@@ -70,6 +70,7 @@ ERRORS: dict[type[Exception], tuple[int, str]] = {
         f"The student already has {borrowing.MAX_HELD} books",
     ),
     borrowing.NoCopyLeftError: (status.HTTP_409_CONFLICT, "No copy of this book is left"),
+    borrowing.OverdueError: (status.HTTP_409_CONFLICT, "The student has an overdue book"),
 }
 
 
@@ -92,7 +93,8 @@ def to_staff_response(row: Row) -> StaffBorrowOut:
 @router.get("/borrow-requests")
 def list_records(
     record_status: Annotated[
-        Literal["Requested", "Ready for pickup", "Borrowed", "Returned"], Query(alias="status")
+        Literal["Requested", "Ready for pickup", "Borrowed", "Returned", "Expired"],
+        Query(alias="status"),
     ] = "Requested",
     page: Annotated[int, Query(ge=1, le=100_000)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
