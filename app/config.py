@@ -34,6 +34,26 @@ class Settings(BaseSettings):
     # A record marked ready may be picked up until the end of this many days later.
     pickup_days: int = Field(default=2, ge=1, le=14)
 
+    # The chatbot. Without the two Cloudflare settings, only the chatbot is off.
+    cloudflare_account_id: str | None = None
+    cloudflare_api_token: SecretStr | None = None
+    ai_model: str = Field(default="@cf/meta/llama-3.3-70b-instruct-fp8-fast", min_length=1)
+    # How many chatbot requests each student has in one day.
+    chat_daily_limit: int = Field(default=5, ge=1, le=100)
+    # AI calls for everyone in one day, to stay inside Cloudflare's free amount.
+    chat_system_daily_limit: int = Field(default=50, ge=1, le=10_000)
+    chat_per_minute: int = Field(default=3, ge=1, le=60)
+
+    # Requests one signed-in account may send in a minute, to any endpoint.
+    requests_per_minute: int = Field(default=120, ge=1, le=10_000)
+
+    @field_validator("cloudflare_account_id", "cloudflare_api_token", mode="before")
+    @classmethod
+    def empty_means_missing(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.strip() or None
+        return value
+
     @field_validator("allowed_origins")
     @classmethod
     def check_origins(cls, origins: list[str]) -> list[str]:
