@@ -263,10 +263,11 @@ Only active librarians and admins. Students get `403`.
 
 | Method and path | Does | Success |
 |---|---|---|
-| `GET /borrow-requests?status=Requested` | Records with one status (`Requested`, `Ready for pickup`, or `Borrowed`), oldest first | `200` |
+| `GET /borrow-requests?status=Requested` | Records with one status (`Requested`, `Ready for pickup`, `Borrowed`, or `Returned`), oldest first. `Returned` is newest return first. | `200` |
 | `POST /borrow-requests/{id}/ready` | Mark a `Requested` record ready for pickup | `200` |
 | `POST /borrow-requests/{id}/reject` with `reason` | Reject a `Requested` or `Ready for pickup` record | `200` |
 | `POST /borrow-requests/{id}/handover`, optional `due_date` | Give out a `Requested` or `Ready for pickup` record | `200` |
+| `POST /borrow-requests/{id}/return` | Record that a `Borrowed` book came back. The copy is free again. A return cannot be undone. | `200` |
 | `POST /students/find` with `student_id` | One student and the books they hold. A `POST`, so the ID stays out of web addresses. | `200` |
 | `POST /walk-ins` with `student_id`, `book_id`, optional `due_date` | Give a book at the desk. A waiting request for that title is handed over instead. | `201` new, `200` handed over |
 

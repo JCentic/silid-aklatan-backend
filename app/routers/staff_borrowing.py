@@ -1,4 +1,4 @@
-"""Staff answer requests, hand books over, and record walk-ins."""
+"""Staff answer requests, hand books over, and record walk-ins and returns."""
 
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -60,6 +60,10 @@ ERRORS: dict[type[Exception], tuple[int, str]] = {
         status.HTTP_409_CONFLICT,
         f"The due date must be from today to {staff_borrowing.MAX_DUE_DAYS} days from today",
     ),
+    staff_borrowing.NotBorrowedError: (
+        status.HTTP_409_CONFLICT,
+        "Only a borrowed record can be returned",
+    ),
     borrowing.AlreadyHoldingError: (status.HTTP_409_CONFLICT, "The student already has this book"),
     borrowing.LimitReachedError: (
         status.HTTP_409_CONFLICT,
@@ -88,13 +92,13 @@ def to_staff_response(row: Row) -> StaffBorrowOut:
 @router.get("/borrow-requests")
 def list_records(
     record_status: Annotated[
-        Literal["Requested", "Ready for pickup", "Borrowed"], Query(alias="status")
+        Literal["Requested", "Ready for pickup", "Borrowed", "Returned"], Query(alias="status")
     ] = "Requested",
     page: Annotated[int, Query(ge=1, le=100_000)] = 1,
     page_size: Annotated[int, Query(ge=1, le=100)] = 20,
     db: Session = Depends(get_db),
 ) -> StaffBorrowPage:
-    """Records with one status, oldest first."""
+    """Records with one status, oldest first. Returned ones come newest return first."""
     rows, total = staff_borrowing.list_records(db, record_status, page, page_size)
     return StaffBorrowPage(
         items=[to_staff_response(row) for row in rows], total=total, page=page, page_size=page_size
@@ -129,6 +133,13 @@ def hand_over(
     with staff_errors():
         row = staff_borrowing.hand_over(db, record_id, chosen, settings.borrow_days)
         return to_staff_response(row)
+
+
+@router.post("/borrow-requests/{record_id}/return", responses=NOT_FOUND)
+def record_return(record_id: RecordId, db: Session = Depends(get_db)) -> StaffBorrowOut:
+    """Say that a borrowed book came back."""
+    with staff_errors():
+        return to_staff_response(staff_borrowing.take_back(db, record_id))
 
 
 @router.post("/students/find", responses=NOT_FOUND)
