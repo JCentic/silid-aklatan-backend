@@ -8,8 +8,8 @@ import uuid
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 
-from sqlalchemy import func, select, update
-from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy import Text, cast, func, select, update
+from sqlalchemy.dialects.postgresql import ARRAY, insert
 from sqlalchemy.orm import Session
 
 from app.models.book import Book
@@ -22,6 +22,9 @@ from app.services.deadlines import philippine_day
 MAX_CANDIDATES = 20
 MAX_RECOMMENDATIONS = 3
 MAX_REASON_LENGTH = 300
+# A word also matches longer words when its root has at least this many letters.
+# Shorter roots catch too much: "cars" would find "Career".
+MIN_ROOT_LENGTH = 4
 
 NOTHING_FOUND = "No matching book was found. Try other words, or use catalog search."
 NOTHING_CHOSEN = "No good match was found. Try other words, or use catalog search."
@@ -68,18 +71,39 @@ def search_words(message: str) -> list[str]:
     return [word for word in words if word not in FILLER]
 
 
+def long_rooted(db: Session, words: list[str]) -> set[str]:
+    """The words whose root, as PostgreSQL makes it, is long enough to widen."""
+    word = func.unnest(cast(words, ARRAY(Text))).column_valued("word")
+    root = func.tsvector_to_array(func.to_tsvector("english", word), type_=ARRAY(Text))[1]
+    return set(db.scalars(select(word).where(func.length(root) >= MIN_ROOT_LENGTH)))
+
+
 def find_candidates(db: Session, message: str) -> list[BookOut]:
-    """The best matches for any of the words, in title, author, and subject."""
+    """The best matches for any of the words, in title, author, and subject.
+
+    A word also matches words that begin with its root, so "fish" finds "Fisheries".
+    Books with the words themselves come first.
+    """
     words = search_words(message)
     if not words:
         return []
     document = func.to_tsvector("english", func.concat_ws(" ", Book.title, Book.author, Book.subject))
     # Only letters and digits are in the words, so they cannot change the query.
-    query = func.to_tsquery("english", " | ".join(words))
+    exact = func.to_tsquery("english", " | ".join(words))
+    widen = long_rooted(db, [word for word in words if not word.isdigit()])
+    wide = func.to_tsquery(
+        "english", " | ".join(f"{word}:*" if word in widen else word for word in words)
+    )
     books = db.scalars(
         select(Book)
-        .where(Book.is_retired.is_(False), document.bool_op("@@")(query))
-        .order_by(func.ts_rank(document, query).desc(), func.lower(Book.title), Book.id)
+        .where(Book.is_retired.is_(False), document.bool_op("@@")(wide))
+        .order_by(
+            document.bool_op("@@")(exact).desc(),
+            func.ts_rank(document, exact).desc(),
+            func.ts_rank(document, wide).desc(),
+            func.lower(Book.title),
+            Book.id,
+        )
         .limit(MAX_CANDIDATES)
     ).all()
     # Copied out, so nothing has to be read again while the AI is answering.
