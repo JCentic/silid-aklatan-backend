@@ -10,15 +10,13 @@ from sqlalchemy import Row
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.dependencies import expire_pickups, get_db, require_role
-from app.models.profile import Profile, Role
+from app.dependencies import expire_pickups, get_db, require_student
+from app.models.profile import Profile
 from app.models.transaction import Status
 from app.schemas.borrowing import BorrowedBook, BorrowOut, BorrowPage, BorrowRequestCreate
 from app.services import borrowing
 from app.services.books import BookNotFoundError
 from app.services.deadlines import is_overdue, pickup_deadline
-
-require_student = require_role(Role.STUDENT)
 
 # The check is on the router, so no path can be added without one.
 router = APIRouter(
