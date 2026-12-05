@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.errors import UnexpectedErrorMiddleware, hide_input_in_validation_error
-from app.routers import auth, books, borrowing, health, me
+from app.routers import auth, books, borrowing, health, me, staff_borrowing
 
 
 def create_app(allowed_origins: list[str]) -> FastAPI:
@@ -31,6 +31,7 @@ def create_app(allowed_origins: list[str]) -> FastAPI:
     app.include_router(books.reading)
     app.include_router(books.managing)
     app.include_router(borrowing.router)
+    app.include_router(staff_borrowing.router)
     return app
 
 
