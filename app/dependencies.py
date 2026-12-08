@@ -175,6 +175,10 @@ def limit_chat_messages(
     )
 
 
-# An admin can do everything a librarian can do.
+# Each role has its own work (docs/plans/06-role-access-and-account-management.md).
+# Librarians run the desk and the catalog. Admins manage accounts.
+# Only librarians change books and borrow records.
+require_librarian = require_role(Role.LIBRARIAN)
+# Either kind of staff: for looking at desk records, finding accounts, and fixing student IDs.
 require_staff = require_role(Role.LIBRARIAN, Role.ADMIN)
 require_admin = require_role(Role.ADMIN)

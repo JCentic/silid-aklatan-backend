@@ -73,3 +73,9 @@ def test_rls_is_on_for_alembic_version(engine: Engine, alembic_config: Config) -
     command.upgrade(alembic_config, "head")
 
     assert rls_is_on(engine, "alembic_version") is True
+
+
+def test_rls_is_on_for_the_change_log(engine: Engine, alembic_config: Config) -> None:
+    command.upgrade(alembic_config, "head")
+
+    assert rls_is_on(engine, "profile_changes") is True

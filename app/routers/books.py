@@ -1,4 +1,4 @@
-"""The catalog. Every active account may read it. Only librarians and admins change it."""
+"""The catalog. Every active account may read it. Only librarians change it."""
 
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy.orm import Session
 
-from app.dependencies import expire_pickups, get_current_profile, get_db, require_staff
+from app.dependencies import expire_pickups, get_current_profile, get_db, require_librarian
 from app.models.book import Subject
 from app.models.profile import Profile, Role
 from app.schemas.book import (
@@ -36,8 +36,8 @@ reading = APIRouter(
 managing = APIRouter(
     prefix="/books",
     tags=["books"],
-    dependencies=[Depends(require_staff), Depends(expire_pickups)],
-    responses=SIGN_IN_ERRORS | {403: {"description": "Not active staff"}},
+    dependencies=[Depends(require_librarian), Depends(expire_pickups)],
+    responses=SIGN_IN_ERRORS | {403: {"description": "Not an active librarian"}},
 )
 
 # The largest number the ID column can hold.
@@ -61,7 +61,7 @@ def book_errors() -> Iterator[None]:
 
 
 def sees_retired(profile: Profile = Depends(get_current_profile)) -> bool:
-    """Only staff see retired books."""
+    """Only staff (librarians and admins) see retired books."""
     return profile.role in (Role.LIBRARIAN, Role.ADMIN)
 
 

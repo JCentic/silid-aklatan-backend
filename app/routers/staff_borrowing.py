@@ -9,7 +9,7 @@ from sqlalchemy import Row
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
-from app.dependencies import expire_pickups, get_db, require_staff
+from app.dependencies import expire_pickups, get_db, require_librarian, require_staff
 from app.routers.borrowing import RecordId, to_response
 from app.schemas.borrowing import (
     HandoverCreate,
@@ -23,13 +23,25 @@ from app.schemas.borrowing import (
 from app.services import borrowing, staff_borrowing
 from app.services.books import BookNotFoundError
 
-# The check is on the router, so no path can be added without one.
-router = APIRouter(
+SIGN_IN_ERRORS = {401: {"description": "Not authenticated or invalid token"}}
+
+# The checks are on the routers, so no path can be added without one.
+# Admins may look at the records on `viewing`. Only librarians use `desk`, which changes them.
+viewing = APIRouter(
     tags=["staff borrowing"],
     dependencies=[Depends(require_staff), Depends(expire_pickups)],
-    responses={
-        401: {"description": "Not authenticated or invalid token"},
+    responses=SIGN_IN_ERRORS
+    | {
         403: {"description": "Not active staff"},
+        409: {"description": "No profile yet"},
+    },
+)
+desk = APIRouter(
+    tags=["staff borrowing"],
+    dependencies=[Depends(require_librarian), Depends(expire_pickups)],
+    responses=SIGN_IN_ERRORS
+    | {
+        403: {"description": "Not an active librarian"},
         409: {"description": "No profile yet, or a borrow rule refuses this"},
     },
 )
@@ -90,7 +102,7 @@ def to_staff_response(row: Row) -> StaffBorrowOut:
     )
 
 
-@router.get("/borrow-requests")
+@viewing.get("/borrow-requests")
 def list_records(
     record_status: Annotated[
         Literal["Requested", "Ready for pickup", "Borrowed", "Returned", "Expired"],
@@ -107,14 +119,14 @@ def list_records(
     )
 
 
-@router.post("/borrow-requests/{record_id}/ready", responses=NOT_FOUND)
+@desk.post("/borrow-requests/{record_id}/ready", responses=NOT_FOUND)
 def mark_ready(record_id: RecordId, db: Session = Depends(get_db)) -> StaffBorrowOut:
     """Say that the book is ready for pickup."""
     with staff_errors():
         return to_staff_response(staff_borrowing.mark_ready(db, record_id))
 
 
-@router.post("/borrow-requests/{record_id}/reject", responses=NOT_FOUND)
+@desk.post("/borrow-requests/{record_id}/reject", responses=NOT_FOUND)
 def reject(
     record_id: RecordId, body: RejectCreate, db: Session = Depends(get_db)
 ) -> StaffBorrowOut:
@@ -123,7 +135,7 @@ def reject(
         return to_staff_response(staff_borrowing.reject(db, record_id, body.reason))
 
 
-@router.post("/borrow-requests/{record_id}/handover", responses=NOT_FOUND)
+@desk.post("/borrow-requests/{record_id}/handover", responses=NOT_FOUND)
 def hand_over(
     record_id: RecordId,
     body: HandoverCreate | None = None,
@@ -137,14 +149,14 @@ def hand_over(
         return to_staff_response(row)
 
 
-@router.post("/borrow-requests/{record_id}/return", responses=NOT_FOUND)
+@desk.post("/borrow-requests/{record_id}/return", responses=NOT_FOUND)
 def record_return(record_id: RecordId, db: Session = Depends(get_db)) -> StaffBorrowOut:
     """Say that a borrowed book came back."""
     with staff_errors():
         return to_staff_response(staff_borrowing.take_back(db, record_id))
 
 
-@router.post("/students/find", responses=NOT_FOUND)
+@desk.post("/students/find", responses=NOT_FOUND)
 def find_student(body: StudentFind, db: Session = Depends(get_db)) -> StudentFound:
     """One student by their exact student ID, with the books they hold."""
     with staff_errors():
@@ -157,7 +169,7 @@ def find_student(body: StudentFind, db: Session = Depends(get_db)) -> StudentFou
         )
 
 
-@router.post(
+@desk.post(
     "/walk-ins",
     status_code=status.HTTP_201_CREATED,
     responses=NOT_FOUND | {200: {"description": "The student's waiting request was handed over"}},
