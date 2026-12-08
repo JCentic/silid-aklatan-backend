@@ -14,7 +14,7 @@ from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
 
 from app.auth import get_jwk_client
-from app.dependencies import require_admin, require_staff
+from app.dependencies import require_admin, require_librarian, require_staff
 from app.main import app, create_app
 from app.models.profile import Profile
 from app.services import profiles
@@ -248,6 +248,10 @@ def role_api(database: Engine, allowed_origin: str) -> Iterator[TestClient]:
     def staff_only() -> None:
         return None
 
+    @test_app.get("/test/librarian", dependencies=[Depends(require_librarian)])
+    def librarian_only() -> None:
+        return None
+
     @test_app.get("/test/admin", dependencies=[Depends(require_admin)])
     def admin_only() -> None:
         return None
@@ -259,20 +263,22 @@ def role_api(database: Engine, allowed_origin: str) -> Iterator[TestClient]:
 
 
 @pytest.mark.parametrize(
-    ("role", "staff_status", "admin_status"),
-    [("student", 403, 403), ("librarian", 200, 403), ("admin", 200, 200)],
+    ("role", "librarian_status", "staff_status", "admin_status"),
+    [("student", 403, 403, 403), ("librarian", 200, 200, 403), ("admin", 403, 200, 200)],
 )
 def test_role_check(
     api: TestClient,
     role_api: TestClient,
     database: Engine,
     role: str,
+    librarian_status: int,
     staff_status: int,
     admin_status: int,
 ) -> None:
     api.get("/me", headers=signed_in())
     change(database, f"role = '{role}'")
 
+    assert role_api.get("/test/librarian", headers=signed_in()).status_code == librarian_status
     assert role_api.get("/test/staff", headers=signed_in()).status_code == staff_status
     assert role_api.get("/test/admin", headers=signed_in()).status_code == admin_status
 

@@ -208,19 +208,19 @@ Call `GET /me` after sign-in. The first call creates a `student` profile. It ret
 
 `GET /auth/me` also refuses accounts that are not active.
 
-Until account management exists, these are done by hand in the Supabase SQL editor. Check the email before running one.
+Role changes and student ID fixes are done through the API (see Accounts). These are still done by hand in the Supabase SQL editor. Check the email before running one.
 
 ```sql
 -- Make the first admin. That person must sign in and call GET /me first.
 update public.profiles set role = 'admin' where email = 'name@dnsc.edu.ph';
 -- Turn an account off.
 update public.profiles set is_active = false where email = 'name@dnsc.edu.ph';
--- Clear a wrong student ID, so the student can enter it again.
-update public.profiles set student_id = null where email = 'name@dnsc.edu.ph';
 ```
 
+Changes made by hand are not saved in the change log.
+
 ### Catalog
-Every active account with a profile can search and read books. Only librarians and admins can change the catalog; students get `403`. Students never see retired books, and asking for one by ID gives `404`.
+Every active account with a profile can search and read books. Only librarians can change the catalog; students and admins get `403`. Staff (librarians and admins) see retired books. Students never see them, and asking for one by ID gives `404`.
 
 | Method and path | Does | Success |
 |---|---|---|
@@ -268,7 +268,7 @@ A student holds at most 3 books, 1 copy of a title, and a title is held by at mo
 | `409` | `This record cannot be cancelled` |
 
 ### Staff borrowing
-Only active librarians and admins. Students get `403`.
+Only active librarians, except `GET /borrow-requests`, which admins may also use. Students get `403` on all of them, and admins get `403` on the rest.
 
 | Method and path | Does | Success |
 |---|---|---|
@@ -296,6 +296,30 @@ A `Borrowed` record is overdue after its due date (`is_overdue`). A student with
 | `409` | `The student has an overdue book` |
 | `409` | `The due date must be from today to 30 days from today` |
 | `409` | `The student already has this book`, `The student already has 3 books`, or `No copy of this book is left` |
+
+### Accounts
+Each role has its own work. Librarians run the desk and the catalog. Admins manage accounts, and may only view the catalog and the borrow request list.
+
+| Method and path | Who | Does | Success |
+|---|---|---|---|
+| `POST /accounts/search` with optional `q`, `page`, `page_size` | Librarians and admins | Accounts whose name, email, or student ID holds `q`, ignoring capital letters. Librarians see only students; admins see everyone. A `POST`, so a student ID stays out of web addresses. | `200` |
+| `PUT /accounts/{user_id}/student-id` with `student_id`, `reason` | Librarians and admins | Fix a student's ID | `200` |
+| `PUT /accounts/{user_id}/role` with `role`, `reason` | Admins | Give another account a new role. It works on that user's next request. | `200` |
+| `GET /account-changes?page=1&page_size=20` | Admins | The change log, newest first | `200` |
+
+An account has `user_id`, `email`, `name`, `role`, `student_id`, and `is_active`. A change has `id`, `account` and `changed_by` (each `user_id`, `name`, `email`), `field` (`role` or `student_id`), `old_value`, `new_value`, `reason`, and `changed_at`. A `reason` is 3 to 200 characters.
+
+Each change and its row in `profile_changes` are saved in one transaction. The caller's row and the changed row are locked in the order of their IDs, and the caller's role is checked again after the lock, so two admins demoting each other at once leave one admin.
+
+| Answer | `detail` |
+|---|---|
+| `404` | `Account not found` (unknown, or a staff account when a librarian asks) |
+| `409` | `You cannot change your own role` |
+| `409` | `The account already has this value` |
+| `409` | `This student still has requested, ready, or borrowed books. Close them first.` |
+| `409` | `Only a student account has a student ID` |
+| `409` | `This student ID is already used by another account` |
+| `403` | `Your own role changed. Please sign in again.` |
 
 Demo accounts are made in Supabase under **Authentication**, as confirmed users with a password and a `@dnsc.edu.ph` address.
 

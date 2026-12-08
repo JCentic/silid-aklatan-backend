@@ -48,11 +48,10 @@ def count_books(database: Engine) -> int:
 # Who may use the catalog
 
 
-@pytest.mark.parametrize("role", ["librarian", "admin"])
-def test_staff_can_use_every_endpoint(
-    api: TestClient, database: Engine, role: str  # noqa: F811
+def test_a_librarian_can_use_every_endpoint(
+    api: TestClient, database: Engine  # noqa: F811
 ) -> None:
-    make_role(api, database, role)
+    make_role(api, database, "librarian")
     headers = signed_in()
 
     assert api.post("/books", json=NEW_BOOK, headers=headers).status_code == 201
@@ -66,7 +65,13 @@ def test_staff_can_use_every_endpoint(
 @pytest.mark.parametrize(("method", "path"), WRITE_ENDPOINTS)
 @pytest.mark.parametrize(
     ("state", "status_code"),
-    [("signed-out", 401), ("no-profile", 409), ("student", 403), ("not-active", 403)],
+    [
+        ("signed-out", 401),
+        ("no-profile", 409),
+        ("student", 403),
+        ("admin", 403),
+        ("not-active", 403),
+    ],
 )
 def test_others_are_refused(
     api: TestClient,  # noqa: F811
@@ -76,10 +81,10 @@ def test_others_are_refused(
     state: str,
     status_code: int,
 ) -> None:
-    if state == "student":
-        make_role(api, database, "student")
+    if state in ("student", "admin"):
+        make_role(api, database, state)
     if state == "not-active":
-        make_role(api, database, "admin")
+        make_role(api, database, "librarian")
         change(database, "is_active = false")
     headers = {} if state == "signed-out" else signed_in()
 

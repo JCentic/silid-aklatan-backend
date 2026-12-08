@@ -112,16 +112,25 @@ def test_staff_who_are_turned_off_are_refused(
     assert statuses(database) == ["Requested"]
 
 
-def test_an_admin_can_do_the_whole_flow(desk: TestClient, database: Engine) -> None:
+def test_an_admin_can_look_at_the_records(desk: TestClient, database: Engine) -> None:
     change(database, "role = 'admin'", OTHER_ID)
     sample(database, 1)
 
-    assert desk.get("/borrow-requests").status_code == 200
-    assert act(desk, "ready").status_code == 200
-    assert act(desk, "handover").status_code == 200
-    assert act(desk, "return").status_code == 200
-    assert find(desk).status_code == 200
-    assert walk_in(desk, 2).status_code == 201
+    assert desk.get("/borrow-requests").json()["total"] == 1
+
+
+@pytest.mark.parametrize(("method", "path", "body"), STAFF_ENDPOINTS[1:])
+def test_an_admin_cannot_change_records(
+    desk: TestClient, database: Engine, method: str, path: str, body: dict | None
+) -> None:
+    change(database, "role = 'admin'", OTHER_ID)
+    sample(database, 1)
+
+    response = desk.request(method, path, json=body)
+
+    assert response.status_code == 403
+    assert response.json() == {"detail": "Not allowed"}
+    assert statuses(database) == ["Requested"]
 
 
 # The staff list

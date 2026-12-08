@@ -98,7 +98,8 @@ def database(migrated_database: str) -> Iterator[Engine]:
     with engine.begin() as connection:
         connection.execute(
             text(
-                "TRUNCATE public.chat_daily_totals, public.chat_usage, public.transactions,"
+                "TRUNCATE public.chat_daily_totals, public.chat_usage, public.profile_changes,"
+                " public.transactions,"
                 " public.profiles, public.books RESTART IDENTITY"
             )
         )
